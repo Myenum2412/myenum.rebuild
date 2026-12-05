@@ -1,5 +1,6 @@
 import { Arrow, MAIN_ACTION, MAIN_HREF } from "./Arrow";
 import { Logo } from "./Logo";
+import { Newsletter } from "./Newsletter";
 import { SOCIAL } from "./social";
 
 function Mark({ name }: { name: keyof typeof SOCIAL }) {
@@ -15,7 +16,8 @@ function Mark({ name }: { name: keyof typeof SOCIAL }) {
 export function Closing() {
   return (
     <footer className="bn-close-wrap" aria-labelledby="close-h">
-      <div className="bn-close">
+      <Newsletter />
+      <div className="bn-close" style={{ marginTop: "var(--bn-gap)" }}>
         <div className="bn-card is-dark bn-close__cta">
           <div style={{ display: "grid", gap: 14 }}>
             <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />Start a conversation</span>
