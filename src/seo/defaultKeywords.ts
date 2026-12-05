@@ -911,33 +911,12 @@ export const PAGE_SPECIFIC_KEYWORDS: Record<string, string[]> = {
     'software development company Berlin',
     'software development company Munich',
   ],
-  '/karnataka': [
-    'software development Karnataka',
-    'web development Bangalore',
-    'software development company Bangalore',
-    'digital marketing Karnataka',
-    'SaaS development Bangalore',
-  ],
-  '/kerala': [
-    'software development Kerala',
-    'web development Kerala',
-    'software development company Kochi',
-    'digital marketing Kerala',
-    'SaaS development Kerala',
-  ],
   '/uk': [
     'software development UK',
     'web development London',
     'software development company London',
     'digital marketing UK',
     'SaaS development UK',
-  ],
-  '/tamil-nadu': [
-    'software development Tamil Nadu',
-    'web development Chennai',
-    'software development company Salem',
-    'digital marketing Tamil Nadu',
-    'SaaS development Tamil Nadu',
   ],
   '/features': [
     'software development features',

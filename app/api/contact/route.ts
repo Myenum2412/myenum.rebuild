@@ -18,9 +18,30 @@ const contactSchema = z.object({
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 
+/* The site's enquiry form (the tasteskill kit's form recipe) posts FormData with six fields:
+   name, email, phone, location, service, message. JSON posts keep working as before. */
+function fromForm(f: FormData) {
+  const str = (k: string) => String(f.get(k) ?? '').trim();
+  const phoneRaw = str('phone').replace(/[^\d+\s]/g, '');
+  const m = phoneRaw.match(/^(\+\d{1,4})\s*(.*)$/);
+  const parts = str('location').split(',').map((x) => x.trim()).filter(Boolean);
+  return {
+    name: str('name'),
+    email: str('email'),
+    country: parts.length > 1 ? parts[parts.length - 1] : 'Not given',
+    state: parts[0] || 'Not given',
+    city: parts.length > 2 ? parts.slice(1, -1).join(', ') : undefined,
+    phoneCountryCode: m ? m[1] : '+91',
+    phone: (m ? m[2] : phoneRaw).replace(/\s/g, ''),
+    service: str('service'),
+    message: str('message'),
+  };
+}
+
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const isJson = (request.headers.get('content-type') || '').includes('application/json');
+    const body = isJson ? await request.json() : fromForm(await request.formData());
     const d = contactSchema.parse(body);
 
     const apiKey = process.env.RESEND_API_KEY;

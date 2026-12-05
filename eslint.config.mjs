@@ -11,6 +11,11 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    // The site links between pages with plain <a> on purpose: a full page load runs the
+    // design kit's scripts (public/assets/*.js: nav sheet, motion, fragments, moments) once per page.
+    rules: { "@next/next/no-html-link-for-pages": "off" },
+  },
 ];
 
 export default eslintConfig;

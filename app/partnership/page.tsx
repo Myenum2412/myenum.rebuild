@@ -1,68 +1,64 @@
-import SEO from '@/components/SEO';
-import { getMergedKeywords } from '@/src/seo/defaultKeywords';
-import Image from 'next/image';
-import Link from 'next/link';
-import FreshworksFeatures from '@/components/FreshworksFeatures';
-import FreshworksExpertise from '@/components/FreshworksExpertise';
-import FreshworksStats from '@/components/FreshworksStats';
-import FreshworksProducts from '@/components/FreshworksProducts';
-import CTA2 from '@/components/mvpblocks/cta-2';
-import { ArrowRight } from 'lucide-react';
+import type { Metadata } from "next";
+import { HeroPair, Pair, Block, Steps, List } from "@/components/site/Pair";
+import { Raw, v } from "@/components/site/Raw";
+import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
+import { freshdeskWindow, freshworksHub, migrationFiles, toggles } from "@/lib/fragments";
 
+export const metadata: Metadata = {
+  title: "Partnership Program | MyEnum Agency - Become a Partner for Software & Digital Solutions",
+  description: "Partner with MyEnum Agency for complete business solutions, software development, and digital marketing. Join our partnership program for mutual growth. Freshworks Partner. India, UAE, USA, Global partners welcome.",
+  keywords: ["MyEnum partnership","Freshworks partner","software partnership","digital solutions partner","business partnership","technology partner India","Freshworks implementation partner","software development partnership","digital marketing partnership"],
+};
 
+/* hero · #suite · #how three steps · #setup · #apps */
 
+const fit = (w: number) => v({ "--fit-max": `${w}px`, "--ax": `max(28px, 50% - ${w / 2}px)`, "--ay": "40px" });
 
-<SEO title="Partnership Program | MyEnum Agency - Become a Partner for Software & Digital Solutions" description="Partner with MyEnum Agency for complete business solutions, software development, and digital marketing. Join our partnership program for mutual growth. Freshworks Partner. India, UAE, USA, Global partners welcome." keywords={getMergedKeywords('/partnership')} />
+const SUITE: [string, string][] = [
+  ["Freshdesk", "Tickets from email, chat and social in one queue."],
+  ["Freshsales", "A sales pipeline with automated follow-ups."],
+  ["Freshservice", "IT service desk for your own staff."],
+  ["Freshchat", "Chatbots and live chat on WhatsApp and your site."],
+  ["Freshmarketer", "Segments, campaigns and customer journeys."],
+  ["Freshcaller", "A cloud phone system inside your helpdesk."],
+];
+
 export default function PartnershipPage() {
   return (
-    <div className='flex flex-col min-h-screen'>
-      <main className="flex-1 flex flex-col items-center justify-center pt-32 pb-20 px-6 gap-6 text-center">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-          Partnership
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-4xl">
-          We believe in growing together. Reach out to us to explore exciting partnership opportunities and mutual growth.
-        </p>
-
-        <div className="mt-16 md:mt-24 w-full max-w-5xl mx-auto p-10 md:p-14 rounded-3xl bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 backdrop-blur-md shadow-2xl relative overflow-hidden group">
-          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-10 md:gap-16">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground max-w-xl text-balance leading-snug text-center md:text-left">
-              Elevating Business Solutions as a Proud Freshworks Partner.
-            </h2>
-            <a 
-              href="https://www.freshworks.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="relative block w-56 h-16 md:w-72 md:h-24 transition-all duration-300 transform group-hover:scale-105 shrink-0 hover:opacity-80 cursor-pointer"
-            >
-              <Image 
-                src="/image/freshworks.svg" 
-                alt="Freshworks Partner Logo" 
-                fill 
-                style={{ objectFit: 'contain' }} 
-                priority
-              />
-            </a>
-          </div>
-        </div>
-      </main>
-
-      <div className="w-full relative z-10 border-t border-primary/5 bg-background">
-        <FreshworksFeatures />
-      </div>
-
-      <FreshworksStats />
-      <FreshworksExpertise />
-      <FreshworksProducts />
-
-      <CTA2 
-        title="Ready to transform your customer experience?" 
-        description="Let's discuss how MyEnum Agency and Freshworks can elevate your business operations and delight your customers." 
-        primaryButtonText="Get in Touch"
-        secondaryButtonText="Book Implementation Call"
+    <main id="top" className="bn-main">
+      <HeroPair
+        kicker="Registered Freshworks partner"
+        h1="Freshworks setup and support in India"
+        lead="We set up Freshdesk, Freshsales and Freshservice, move your data across without downtime, build custom apps and train your team."
+        primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
+        secondary={{ label: "See the suite", href: "#suite" }}
+        slug="partnership-hero" alt="A Freshdesk ticket queue"
+        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(600)} data-ui-loop html={freshdeskWindow()} /></div>}
       />
 
-    </div>
+      <Pair n={1} id="suite" label="The suite" title="Six Freshworks products, set up for you"
+        alt="Freshworks connected to Gmail, WhatsApp, Instagram, Facebook, Shopify and a website chat"
+        media={<div className="dg" data-diagram={freshworksHub} />}>
+        <List items={SUITE.map(([name, text]) => ({ name, text }))} />
+      </Pair>
+
+      <Block id="how" dark label="How we work" title="From workshop to go-live">
+        <Steps items={[
+          { title: "Set up and migrate", text: "Routing rules and automations shaped to your teams. Tickets, contacts and deals move across with zero downtime." },
+          { title: "Custom apps", text: "Marketplace apps and middleware that connect Freshworks to your ERP, store and messaging." },
+          { title: "Support after go-live", text: "Admin, tuning and training, so your team keeps using it. Freddy AI answers the routine questions." },
+        ]} />
+      </Block>
+
+      <Pair n={1} id="setup" title="Your old data, moved without downtime"
+        lead="From the first workshop to routing rules and automations. Your ERP connects by API."
+        alt="Migration files moving tickets, contacts and deals into Freshworks"
+        media={<div className="stage stage--fade-br"><Raw className="at-corner wide" style={v({ "--w": "560px", "--ax": "28px", "--ay": "40px" })} html={migrationFiles()} /></div>} />
+
+      <Pair n={2} id="apps" title="Custom apps for what the box does not do"
+        lead="Order sync, tickets from returns and invoices in the ticket sidebar, built to your process."
+        alt="A custom Freshworks app's settings: ERP order sync, tickets from returns, invoices in the ticket sidebar"
+        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(400)} html={toggles("Custom app", [["Sync orders from your ERP", "Every 15 minutes", true], ["Create a ticket from a return", "In your store", true], ["Show the customer's invoices", "In the ticket sidebar", true], ["Send a WhatsApp update", "When a ticket closes", false]])} /></div>} />
+    </main>
   );
 }

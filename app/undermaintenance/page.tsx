@@ -1,14 +1,6 @@
-import SEO from '@/components/SEO';
-import { VortexDemo } from '@/components/VortexDemo';
+import { permanentRedirect } from "next/navigation";
 
-
-
-
-<SEO title="Under Maintenance - MyEnum Agency" description="This page is currently under maintenance. Please check back soon." />
+/* The maintenance placeholder is no longer used; old links go to the home page. */
 export default function UnderMaintenancePage() {
-  return (
-    <div>
-      <VortexDemo />
-    </div>
-  );
+  permanentRedirect("/");
 }

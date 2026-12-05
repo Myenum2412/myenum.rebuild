@@ -1,20 +1,51 @@
-// app/layout.tsx
-import SEO from '@/components/SEO';
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./site.css";
 import Script from "next/script";
-import { ClientLayout } from "@/components/ClientLayout";
 import { Analytics } from '@vercel/analytics/next';
+import { SiteNav } from "@/components/site/SiteNav";
+import { Closing } from "@/components/site/Closing";
+import { KitScripts } from "@/components/site/KitScripts";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0a1416",
+};
 
+/* Look: a dark page (#0a1416) of rounded bento tiles, charcoal and cream, the logo's aqua teal
+   accent (#38dcc6), Manrope 800 headings, pill buttons. The page shell lives in app/site.css; the kit in
+   public/assets still draws the UI fragments, diagrams, icons, form checks and hover motion, and
+   takes its colours from the tokens below. */
+const KIT_CSS = [
+  "/assets/system.css",
+  "/assets/ui/cards.css",
+  "/assets/motion/motion.css",
+  "/assets/icons/icon.css",
+  "/assets/ui/base.css",
+  "/assets/diagrams/diagram.css",
+];
+const ROOT_TOKENS = `:root {
+  --p-bg: #0a1416; --p-surface: #132224; --p-ink: #f4f2e9; --p-muted: #9db3b2;
+  --p-accent: #38dcc6; --p-accent-ink: #0c1a1c; --p-action: #38dcc6; --p-action-ink: #0c1a1c;
+  --p-inv-bg: #f4f2e9; --p-inv-surface: #e2ebe6; --p-inv-ink: #0c1a1c; --p-inv-muted: #4a5e61;
+  --p-inv-accent: #1f6f7c; --p-inv-accent-ink: #f4f2e9; --p-inv-action: #0c1a1c; --p-inv-action-ink: #f4f2e9;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 800;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}`;
 
+export const metadata: Metadata = {
+  title: "MyEnum Agency | Best Software Development Company India & Global",
+  description: "Top-rated software development company offering custom software, SaaS products, web development, mobile apps, and digital marketing services globally. Get free quote today!",
+  keywords: ["software development company", "best software development company", "custom software development", "SaaS development company", "web development company India", "mobile app development company", "digital marketing services", "SEO agency India", "software development company Kerala", "web development Kerala", "software development company Bangalore", "software development UK", "software development Germany", "software development USA", "SaaS product development", "enterprise software solutions", "startup software development", "e-commerce website development", "UI UX design services", "React development services", "Node.js development services", "Python development services", "AI development company", "machine learning development", "cloud computing services", "The Doctor Pro", "clinic management software", "hospital management system"],
+};
 
-
-<SEO title="MyEnum Agency | Best Software Development Company India & Global" description="Top-rated software development company offering custom software, SaaS products, web development, mobile apps, and digital marketing services globally. 500+ projects delivered. Get free quote today!" keywords={["software development company", "best software development company", "custom software development", "SaaS development company", "web development company India", "mobile app development company", "digital marketing services", "SEO agency India", "software development company Salem", "web development Salem", "digital marketing Salem", "software development company Kerala", "web development Kerala", "software development company Bangalore", "software development UK", "software development Germany", "software development USA", "SaaS product development", "enterprise software solutions", "startup software development", "e-commerce website development", "UI UX design services", "React development services", "Node.js development services", "Python development services", "AI development company", "machine learning development", "cloud computing services", "The Doctor Pro", "clinic management software", "hospital management system"]} />
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // Main Organization Schema
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -32,9 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "address": {
       "@type": "PostalAddress",
       "addressCountry": "IN",
-      "addressRegion": "Tamil Nadu",
-      "addressLocality": "Salem",
-      "streetAddress": "Salem, Tamil Nadu"
+      "addressRegion": "Tamil Nadu"
     },
     "contactPoint": {
       "@type": "ContactPoint",
@@ -64,7 +93,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ]
   };
 
-  // LocalBusiness Schema
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -76,8 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "address": {
       "@type": "PostalAddress",
       "addressCountry": "IN",
-      "addressRegion": "Tamil Nadu",
-      "addressLocality": "Salem"
+      "addressRegion": "Tamil Nadu"
     },
     "geo": {
       "@type": "GeoCoordinates",
@@ -105,7 +132,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     }
   };
 
-  // Service Schema
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -191,7 +217,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ]
   };
 
-  // FAQ Schema
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -209,7 +234,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "name": "Do you serve clients in Tamil Nadu and Kerala?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, we proudly serve clients across Tamil Nadu (including Chennai, Salem, Coimbatore, Madurai) and Kerala (including Kochi, Trivandrum, Calicut). We also offer on-site consultations in these regions."
+          "text": "Yes, we proudly serve clients across Tamil Nadu (including Chennai, Coimbatore, Madurai) and Kerala (including Kochi, Trivandrum, Calicut). We also offer on-site consultations in these regions."
         }
       },
       {
@@ -247,7 +272,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ]
   };
 
-  // Breadcrumb Schema
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -276,17 +300,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const allSchemas = [organizationSchema, localBusinessSchema, serviceSchema, faqSchema, breadcrumbSchema];
 
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} antialiased dark text-slate-50`}
-    >
+    <html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-motion="" suppressHydrationWarning>
+      <head>
+        <meta name="site-kind" content="software" />
+        <meta name="page-type" content="software" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+        {KIT_CSS.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+        <style dangerouslySetInnerHTML={{ __html: ROOT_TOKENS }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter','mo-js');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)" }} />
+      </head>
       <body>
-        <ClientLayout>{children}
+        <div className="bn-root">
+          <div className="bn-wrap">
+            <SiteNav />
+            {children}
+            <Closing />
+          </div>
+        </div>
+        <KitScripts />
         <Analytics mode="production" />
 
-        </ClientLayout>
-
-        {/* Schema.org JSON-LD - Multiple schemas */}
         {allSchemas.map((schema, index) => (
           <Script
             key={`schema-${index}`}
@@ -297,7 +332,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
         ))}
 
-        {/* Microsoft Clarity */}
         <Script id="clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
@@ -308,7 +342,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
 
-        {/* Ahrefs Analytics */}
         <Script
           id="ahrefs-analytics"
           src="https://analytics.ahrefs.com/analytics.js"
@@ -316,7 +349,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="lazyOnload"
         />
 
-        {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-DE486L9YQ8"
           strategy="afterInteractive"
