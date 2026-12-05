@@ -5,9 +5,9 @@ import { clinicCalendar, storeStat } from "@/lib/fragments";
 import { clinicDashboard } from "@/lib/dashboards";
 
 export const metadata: Metadata = {
-  title: "The Doctor Pro | Clinic Management Platform by MyEnum",
-  description: "The Doctor Pro unifies appointments, patient records, prescriptions and reporting in one secure platform for clinics, engineered and supported by MyEnum.",
-  keywords: ["Doctor Pro", "clinic management software", "EMR software", "hospital management system", "doctor appointment system", "patient management software", "healthcare software India"],
+  title: "MyClinic | Clinic Management Platform by MyEnum",
+  description: "MyClinic unifies appointments, patient records, prescriptions and reporting in one secure platform for clinics, engineered and supported by MyEnum.",
+  keywords: ["MyClinic", "clinic management software", "EMR software", "hospital management system", "doctor appointment system", "patient management software", "healthcare software India"],
 };
 
 /* hero + facts · #platform · #patients · #prescriptions · #reports · #schedule · #outcome · #faq */
@@ -46,12 +46,12 @@ export default function Page() {
   return (
     <main id="top" className="bn-main">
       <HeroPair
-        kicker="The Doctor Pro · by MyEnum"
+        kicker="MyClinic · by MyEnum"
         h1="The clinic management platform built for modern practice"
-        lead="The Doctor Pro unifies appointments, patient records, prescriptions and reporting in one secure workspace, so the front desk and the doctor run the day from the same screen."
+        lead="MyClinic unifies appointments, patient records, prescriptions and reporting in one secure workspace, so the front desk and the doctor run the day from the same screen."
         primary={DEMO}
-        secondary={{ label: "Explore the platform", href: "#platform" }}
-        slug="product-hero" alt="The Doctor Pro's day at a glance: appointments, check-ins, bookings by hour and the patient queue"
+        secondary={{ label: "Visit myclinic.myenum.in", href: "https://myclinic.myenum.in/" }}
+        slug="product-hero" alt="MyClinic's day at a glance: appointments, check-ins, bookings by hour and the patient queue"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={clinicDashboard()} /></div>}
         facts={[
           ["One workspace", "Front desk and doctor share one live schedule"],
@@ -71,7 +71,7 @@ export default function Page() {
 
       <Pair n={2} id="patients" label="Patient records" title="Any patient record, in seconds"
         lead="Type a few letters and the full record opens, with every visit, prescription and report, so consultations start informed."
-        alt="The Doctor Pro's patient search finding three patients named Meena"
+        alt="MyClinic's patient search finding three patients named Meena"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(400)} html={patients} /></div>} />
 
       <Pair n={1} id="prescriptions" label="Prescriptions" title="Consistent prescriptions, written faster"
@@ -87,19 +87,19 @@ export default function Page() {
       <Pair n={1} id="schedule" label="Scheduling" title="Every appointment and follow-up, coordinated"
         lead="Book visits, plan follow-ups and balance each doctor&rsquo;s day, with the patient&rsquo;s record one click away."
         link={DEMO}
-        slug="product-schedule" alt="The Doctor Pro's monthly appointment calendar"
+        slug="product-schedule" alt="MyClinic's monthly appointment calendar"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(440)} html={clinicCalendar()} /></div>} />
 
       <Statement id="outcome" label="Why clinics choose it">
         Less time on administration, <em>more time with patients</em>, and one reliable record of every visit.
       </Statement>
 
-      <Block id="faq" title="Frequently asked questions" lead="What clinics ask before adopting The Doctor Pro."
+      <Block id="faq" title="Frequently asked questions" lead="What clinics ask before adopting MyClinic."
         aside={<a className="bn-btn bn-btn--ink" href={DEMO.href}>{DEMO.label}</a>}>
         <Faq items={[
-          ["Who is The Doctor Pro designed for?", "Independent clinics and multi-doctor practices that want appointments, records, prescriptions and reporting in one system."],
+          ["Who is MyClinic designed for?", "Independent clinics and multi-doctor practices that want appointments, records, prescriptions and reporting in one system."],
           ["How is it set up for our clinic?", "Our team configures the platform around your workflow during a guided demo and onboarding, and trains your front desk and doctors."],
-          ["Who supports the platform?", "The engineers who built The Doctor Pro support it directly, so issues reach the people who can resolve them."],
+          ["Who supports the platform?", "The engineers who built MyClinic support it directly, so issues reach the people who can resolve them."],
         ]} />
       </Block>
     </main>

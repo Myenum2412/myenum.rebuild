@@ -43,7 +43,7 @@ export function Closing() {
             <h3>Solutions</h3>
             <ul>
               <li><a href="/services">Capabilities</a></li>
-              <li><a href="/product">The Doctor Pro</a></li>
+              <li><a href="/product">MyClinic</a></li>
               <li><a href="/partnership">Freshworks</a></li>
             </ul>
           </div>

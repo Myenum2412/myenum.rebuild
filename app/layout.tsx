@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "MyEnum | Software Engineering & Digital Transformation Partner",
   description: "MyEnum designs, engineers and supports enterprise software, digital products and Freshworks solutions for organisations in India, the United Kingdom and Germany.",
-  keywords: ["MyEnum", "software engineering company", "custom software development", "enterprise software", "web platform development", "mobile app development", "Freshworks partner", "digital transformation", "The Doctor Pro", "clinic management software"],
+  keywords: ["MyEnum", "software engineering company", "custom software development", "enterprise software", "web platform development", "mobile app development", "Freshworks partner", "digital transformation", "MyClinic", "clinic management software"],
   icons: { icon: "/iconc.webp", apple: "/iconc.webp" },
   openGraph: {
     type: "website", siteName: "MyEnum", url: SITE,

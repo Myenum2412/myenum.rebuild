@@ -5,7 +5,7 @@ import { MAIN_HREF } from "./Arrow";
 
 const LINKS: [string, string][] = [
   ["Services", "/services"],
-  ["The Doctor Pro", "/product"],
+  ["MyClinic", "/product"],
   ["Freshworks", "/partnership"],
   ["Company", "/about"],
   ["Careers", "/careers"],

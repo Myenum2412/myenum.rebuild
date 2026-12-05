@@ -9,7 +9,7 @@ import { deliveryDashboard, clinicDashboard } from "@/lib/dashboards";
 export const metadata: Metadata = {
   title: "MyEnum | Software Engineering & Digital Transformation Partner",
   description: "MyEnum is a software engineering company building enterprise platforms, mobile products and commerce systems, and a registered Freshworks partner. Serving India, the UK and Germany since 2020.",
-  keywords: ["MyEnum", "software engineering company India", "custom software development", "enterprise software", "mobile app development", "Freshworks partner", "The Doctor Pro", "digital transformation"],
+  keywords: ["MyEnum", "software engineering company India", "custom software development", "enterprise software", "mobile app development", "Freshworks partner", "MyClinic", "digital transformation"],
 };
 
 /* hero + trust · #figures · #capabilities · #product · #freshworks · #approach statement · #delivery · #clients · #faq */
@@ -58,10 +58,10 @@ export default function Home() {
         ]} />
       </Block>
 
-      <Pair n={2} id="product" label="Our product" title="The Doctor Pro: clinic operations, unified"
+      <Pair n={2} id="product" label="Our product" title="MyClinic: clinic operations, unified"
         lead="Our own healthcare platform brings appointments, patient records, prescriptions and reporting into a single workspace for the front desk and the doctor."
-        link={{ label: "Discover The Doctor Pro", href: "/product" }}
-        slug="home-doctor-pro" alt="The Doctor Pro's day at a glance: appointments, check-ins, bookings by hour and the patient queue"
+        link={{ label: "Discover MyClinic", href: "/product" }}
+        slug="home-myclinic" alt="MyClinic's day at a glance: appointments, check-ins, bookings by hour and the patient queue"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={clinicDashboard()} /></div>} />
 
       <Pair n={1} id="freshworks" label="Freshworks partner" title="One customer view across every channel"

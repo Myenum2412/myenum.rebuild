@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const SERVICES = [
   "Enterprise software", "Web platform", "Mobile product", "Digital commerce", "SaaS and cloud",
-  "Freshworks implementation", "The Doctor Pro", "SEO and performance marketing", "UI and UX design",
+  "Freshworks implementation", "MyClinic", "SEO and performance marketing", "UI and UX design",
   "Hosting and support", "Team extension", "Something else",
 ];
 

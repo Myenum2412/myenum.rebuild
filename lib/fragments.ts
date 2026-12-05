@@ -1,11 +1,11 @@
 /* Kit fragments (assets/ui/<name>/fragment.html) rewritten to MyEnum's own work.
-   Every name, number and app is the client's subject: The Doctor Pro, the websites, apps,
+   Every name, number and app is the client's subject: MyClinic, the websites, apps,
    stores and campaigns the agency builds. */
 
 const check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ico = (id: string) => `<img data-icon="${id}" src="/assets/icons/${id}.svg" alt="">`;
 
-/* The Doctor Pro: the clinic's month (the app-frame open pane). November 2026 starts on a Sunday. */
+/* MyClinic: the clinic's month (the app-frame open pane). November 2026 starts on a Sunday. */
 export function clinicCalendar() {
   const out = [26, 27, 28, 29, 30, 31].map((d) => `<span class="ui-cal__d is-out"><b>${d}</b></span>`);
   const days: string[] = [];

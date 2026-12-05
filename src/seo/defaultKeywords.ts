@@ -949,7 +949,7 @@ export const PAGE_SPECIFIC_KEYWORDS: Record<string, string[]> = {
   '/product': [
     'SaaS products by MyEnum',
     'custom software products',
-    'The Doctor Pro clinic software',
+    'MyClinic clinic software',
     'hospital management system',
     'SaaS product development',
   ],

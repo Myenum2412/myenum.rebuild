@@ -68,7 +68,7 @@ ${phases.map(([n, s, a, b, t], i) => `    <div class="dx-gantt__row"><div class=
 </div>`;
 }
 
-/* The Doctor Pro: the clinic's day at a glance (home and product) */
+/* MyClinic: the clinic's day at a glance (home and product) */
 export function clinicDashboard() {
   const queue: [string, string, string, Tone][] = [
     ["Token 18", "Follow-up · Dr. Kavitha", "10:45", "build"],
@@ -78,7 +78,7 @@ export function clinicDashboard() {
   ];
   const qLabel: Record<Tone, string> = { build: "With doctor", plan: "Waiting", live: "Completed", risk: "Delayed" };
   return `<div class="dx" role="presentation">
-  ${head("The Doctor Pro", "Today at the clinic")}
+  ${head("MyClinic", "Today at the clinic")}
   ${kpis([["Appointments", "24", "Across two doctors"], ["Checked in", "3", "In the waiting room"], ["Prescriptions", "11", "Sent digitally"]])}
   <div class="dx__sec"><span class="dx__label">Bookings by hour</span><span class="dx__meta">Online and front desk</span></div>
   ${bars([3, 5, 6, 4, 2, 1, 3, 5, 4, 2], ["09:00", "13:00", "18:00"])}
