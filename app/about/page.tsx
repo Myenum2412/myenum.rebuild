@@ -3,7 +3,8 @@ import { HeroPair, Pair, Block, Cards, Stats, Statement } from "@/components/sit
 import { Raw, v } from "@/components/site/Raw";
 import { ClientTiles } from "@/components/site/ClientLogos";
 import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
-import { projectsWindow, toggles } from "@/lib/fragments";
+import { toggles } from "@/lib/fragments";
+import { engagementTimeline } from "@/lib/dashboards";
 import { ROLES } from "@/lib/roles";
 
 export const metadata: Metadata = {
@@ -36,8 +37,8 @@ export default function AboutPage() {
         lead="Founded in Tamil Nadu in 2020, MyEnum brings engineers, designers and growth specialists together in one team, delivering software for clients in India, the United Kingdom and Germany."
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
         secondary={{ label: "Join our team", href: "/careers" }}
-        slug="about-hero" alt="MyEnum's delivery board: platforms, apps and campaigns in progress"
-        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} data-ui-loop html={projectsWindow()} /></div>}
+        slug="about-hero" alt="A twelve-week engagement plan from discovery through design, engineering, testing, launch and support"
+        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={engagementTimeline()} /></div>}
         facts={[
           ["Founded 2020", "Headquartered in Tamil Nadu, India"],
           ["Three markets", "India, the United Kingdom and Germany"],

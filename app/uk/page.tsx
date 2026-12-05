@@ -73,6 +73,7 @@ const REGION: Region = {
   ],
   "hub": "MyEnum, India",
   "mode": "Video",
+  "tz": { "city": "London", "ahead": 4.5 },
   "note": {
     "title": "Overnight release",
     "chip": "Ready",

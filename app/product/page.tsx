@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { HeroPair, Pair, Block, Cards, Statement, Faq } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
-import { clinicWindow, clinicCalendar, storeStat } from "@/lib/fragments";
+import { clinicCalendar, storeStat } from "@/lib/fragments";
+import { clinicDashboard } from "@/lib/dashboards";
 
 export const metadata: Metadata = {
   title: "The Doctor Pro | Clinic Management Platform by MyEnum",
@@ -50,8 +51,8 @@ export default function Page() {
         lead="The Doctor Pro unifies appointments, patient records, prescriptions and reporting in one secure workspace, so the front desk and the doctor run the day from the same screen."
         primary={DEMO}
         secondary={{ label: "Explore the platform", href: "#platform" }}
-        slug="product-hero" alt="The Doctor Pro's schedule of today's appointments"
-        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} data-ui-loop html={clinicWindow()} /></div>}
+        slug="product-hero" alt="The Doctor Pro's day at a glance: appointments, waiting time, bookings by hour and the patient queue"
+        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={clinicDashboard()} /></div>}
         facts={[
           ["One workspace", "Front desk and doctor share one live schedule"],
           ["Engineered in-house", "Supported directly by the team that built it"],

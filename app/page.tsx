@@ -3,7 +3,8 @@ import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
 import { Raw, v } from "@/components/site/Raw";
 import { HeroPair, Pair, Block, Cards, Stats, Statement, Steps, Faq } from "@/components/site/Pair";
 import { ClientTiles } from "@/components/site/ClientLogos";
-import { clinicWindow, projectsWindow, freshworksHub } from "@/lib/fragments";
+import { freshworksHub } from "@/lib/fragments";
+import { deliveryDashboard, clinicDashboard } from "@/lib/dashboards";
 
 export const metadata: Metadata = {
   title: "MyEnum | Software Engineering & Digital Transformation Partner",
@@ -34,8 +35,8 @@ export default function Home() {
         secondary={{ label: "Explore capabilities", href: "/services" }}
         trust={["Registered Freshworks partner", "Clients in India, UK and Germany", "30-day support warranty"]}
         slug="home-hero"
-        alt="MyEnum's delivery board: platforms, apps and campaigns in progress"
-        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} data-ui-loop html={projectsWindow()} /></div>}
+        alt="A programme overview: releases on schedule, uptime, workstream progress and weekly deployments"
+        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={deliveryDashboard()} /></div>}
       />
 
       <section className="bn-card" id="figures" aria-label="MyEnum in figures">
@@ -60,8 +61,8 @@ export default function Home() {
       <Pair n={2} id="product" label="Our product" title="The Doctor Pro: clinic operations, unified"
         lead="Our own healthcare platform brings appointments, patient records, prescriptions and reporting into a single workspace for the front desk and the doctor."
         link={{ label: "Discover The Doctor Pro", href: "/product" }}
-        slug="home-doctor-pro" alt="The Doctor Pro's schedule of today's appointments"
-        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={clinicWindow()} /></div>} />
+        slug="home-doctor-pro" alt="The Doctor Pro's day at a glance: appointments, waiting time, bookings by hour and the patient queue"
+        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={clinicDashboard()} /></div>} />
 
       <Pair n={1} id="freshworks" label="Freshworks partner" title="One customer view across every channel"
         lead="As a registered Freshworks partner, we implement Freshdesk, Freshsales and Freshservice, migrate your history without downtime and connect email, WhatsApp and commerce."

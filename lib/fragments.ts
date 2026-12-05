@@ -5,48 +5,6 @@
 const check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ico = (id: string) => `<img data-icon="${id}" src="/assets/icons/${id}.svg" alt="">`;
 
-/* The Doctor Pro: today's appointments (the app-frame list pane) */
-export function clinicWindow() {
-  const rows: [string, number, string, string, string, string][] = [
-    ["KI", 1, "Karthik Ilango", "Fever, second visit", "Waiting", "10:30"],
-    ["MS", 3, "Meena Sundar", "Diabetes follow-up", "Waiting", "10:45"],
-    ["AV", 4, "Arjun Vel", "Blood test results", "Waiting", "11:00"],
-    ["LP", 2, "Lakshmi Prabhu", "Knee pain, X-ray", "With doctor", "11:15"],
-    ["SP", 5, "Suresh Pandian", "BP check", "Done", "09:15"],
-    ["DA", 3, "Divya Anand", "Skin rash", "Done", "09:30"],
-    ["RK", 1, "Ravi Kumar", "Cough, 5 days", "Done", "09:45"],
-    ["RJ", 4, "Reshma Jose", "Thyroid review", "Done", "10:00"],
-    ["GM", 2, "Gopal Murugan", "Dressing change", "Done", "10:15"],
-    ["NS", 5, "Nandini Shankar", "Vaccination", "Waiting", "11:30"],
-  ];
-  const st = (s: string) => s === "Done" ? ` is-done` : s === "With doctor" ? ` is-you` : "";
-  return `<div class="ui ui-panel ui-win" data-ui="window" data-open="Waiting" data-work="With doctor" data-done="Done">
-  <div class="ui-win__bar">
-    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="ui-win__crumb">The Doctor Pro <i>/</i> <b>Today</b></span>
-    <span class="ui-spacer"></span>
-    <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-  </div>
-  <div class="ui-win__body">
-    <nav class="ui-win__side" aria-hidden="true">
-      <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Today<em>31</em></span>
-      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Patients</span>
-      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Prescriptions</span>
-      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 13V8M7 13V4M11 13V6"/></svg>Reports</span>
-      <span class="ui-win__label">Doctors</span>
-      <span class="ui-win__nav"><span class="ui-win__hash">#</span>Dr. Kavitha</span>
-      <span class="ui-win__nav"><span class="ui-win__hash">#</span>Dr. Arun</span>
-    </nav>
-    <div class="ui-win__main">
-      <div class="ui-win__cols" aria-hidden="true"><span>Patient</span><span>Visit</span><span>Status</span><span>Time</span></div>
-      <ul class="ui-win__rows">
-${rows.map(([ini, t, who, sub, s, time]) => `        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="${t}">${ini}</span><span class="ui-win__who">${who}</span><span class="ui-win__sub">${sub}</span><span class="ui-win__st${st(s)}" data-st>${s}</span><span class="ui-win__age">${time}</span></li>`).join("\n")}
-      </ul>
-    </div>
-  </div>
-</div>`;
-}
-
 /* The Doctor Pro: the clinic's month (the app-frame open pane). November 2026 starts on a Sunday. */
 export function clinicCalendar() {
   const out = [26, 27, 28, 29, 30, 31].map((d) => `<span class="ui-cal__d is-out"><b>${d}</b></span>`);
@@ -168,78 +126,6 @@ export const freshworksHub = JSON.stringify({
     { label: "Website chat", icon: "ui:message-circle" },
   ],
 });
-
-/* a general app window (kit `window`): one builder for every list the site shows */
-type Row = [ini: string, tone: number, who: string, sub: string, status: string, age: string];
-export function appWindow(o: {
-  crumb: string; open: string; work: string; done: string; search: string;
-  cols: [string, string, string, string]; side: [string, string?][]; label?: string; tags?: string[]; rows: Row[]; you?: string;
-}) {
-  const st = (s: string) => s === o.done ? " is-done" : s === (o.you ?? o.work) ? " is-you" : "";
-  const navIco = `<svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/></svg>`;
-  return `<div class="ui ui-panel ui-win" data-ui="window" data-open="${o.open}" data-work="${o.work}" data-done="${o.done}">
-  <div class="ui-win__bar">
-    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="ui-win__crumb">${o.crumb}</span>
-    <span class="ui-spacer"></span>
-    <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">${o.search}</span><span class="ui-kbd">/</span></span>
-  </div>
-  <div class="ui-win__body">
-    <nav class="ui-win__side" aria-hidden="true">
-${o.side.map(([n, c], i) => `      <span class="ui-win__nav${i === 0 ? " is-on" : ""}">${navIco}${n}${c ? `<em>${c}</em>` : ""}</span>`).join("\n")}
-${o.label ? `      <span class="ui-win__label">${o.label}</span>\n` + (o.tags ?? []).map((t) => `      <span class="ui-win__nav"><span class="ui-win__hash">#</span>${t}</span>`).join("\n") : ""}
-    </nav>
-    <div class="ui-win__main">
-      <div class="ui-win__cols" aria-hidden="true">${o.cols.map((c) => `<span>${c}</span>`).join("")}</div>
-      <ul class="ui-win__rows">
-${o.rows.map(([ini, t, who, sub, s, age]) => `        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="${t}">${ini}</span><span class="ui-win__who">${who}</span><span class="ui-win__sub">${sub}</span><span class="ui-win__st${st(s)}" data-st>${s}</span><span class="ui-win__age">${age}</span></li>`).join("\n")}
-      </ul>
-    </div>
-  </div>
-</div>`;
-}
-
-/* Freshdesk, as MyEnum sets it up for a client: the ticket queue */
-export function freshdeskWindow() {
-  return appWindow({
-    crumb: "Freshdesk <i>/</i> <b>Open tickets</b>", open: "Open", work: "Pending", done: "Resolved", search: "Search tickets",
-    cols: ["Customer", "Subject", "Status", "Age"],
-    side: [["Open", "38"], ["Mine", "7"], ["Pending", "5"], ["Resolved"]],
-    label: "Channels", tags: ["WhatsApp", "Email"],
-    rows: [
-      ["AS", 1, "Arun Selvam", "Refund not received", "Open", "3m"],
-      ["FK", 3, "Fathima K.", "Change delivery address", "Open", "8m"],
-      ["VR", 4, "Vignesh R.", "Invoice for October", "Pending", "14m"],
-      ["SM", 2, "Sneha Menon", "Warranty claim, photo attached", "Open", "21m"],
-      ["JT", 5, "John Thomas", "Login code not arriving", "Resolved", "26m"],
-      ["HP", 3, "Hari Prasad", "Bulk order quote", "Resolved", "34m"],
-      ["RN", 1, "Revathi N.", "Cancel subscription", "Resolved", "41m"],
-      ["KB", 4, "Kiran Babu", "Wrong size, exchange", "Resolved", "52m"],
-      ["DL", 2, "Deepa L.", "Where is my order?", "Resolved", "1h"],
-    ],
-  });
-}
-
-/* MyEnum's own project board (about page) */
-export function projectsWindow() {
-  return appWindow({
-    crumb: "MyEnum <i>/</i> <b>Projects</b>", open: "In design", work: "Building", done: "Live", search: "Find a project",
-    cols: ["Lead", "Project", "Stage", "Due"],
-    side: [["Active", "14"], ["Design", "3"], ["Build", "6"], ["Live"]],
-    label: "Teams", tags: ["Web", "Mobile", "Marketing"],
-    rows: [
-      ["SK", 1, "Sanjay K.", "Clinic booking app · Flutter", "Building", "Dec 4"],
-      ["AN", 3, "Anitha N.", "Textile ERP · stock module", "Building", "Dec 11"],
-      ["RM", 4, "Rahul M.", "Hotel website · Next.js", "In design", "Dec 15"],
-      ["PV", 2, "Preethi V.", "Store on Shopify · UPI checkout", "In design", "Dec 18"],
-      ["KS", 5, "Karthik S.", "Google Ads · events company", "Live", "Weekly"],
-      ["DM", 1, "Divya M.", "Freshdesk setup · 12 agents", "Live", "Nov 20"],
-      ["GR", 3, "Gokul R.", "School fees portal", "Live", "Nov 12"],
-      ["NJ", 4, "Nisha J.", "Builder's site · SEO", "Live", "Nov 6"],
-      ["VA", 2, "Vijay A.", "Gym member app", "Live", "Oct 30"],
-    ],
-  });
-}
 
 export function terminalRun(repo = "clinic", app = "booking-api", files: [string, number, string][] = [
   ["appointments.test.ts", 24, "388ms"], ["prescriptions.test.ts", 31, "702ms"], ["billing.test.ts", 19, "455ms"], ["reminders.test.ts", 12, "290ms"],

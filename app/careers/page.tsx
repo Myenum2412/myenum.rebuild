@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HeroPair, Block, Cards, Steps, List, Statement } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
-import { appWindow } from "@/lib/fragments";
+import { hiringBoard } from "@/lib/dashboards";
 import { ROLES } from "@/lib/roles";
 
 export const metadata: Metadata = {
@@ -11,6 +11,13 @@ export const metadata: Metadata = {
 };
 
 const fit = (w: number) => v({ "--fit-max": `${w}px`, "--ax": `max(28px, 50% - ${w / 2}px)`, "--ay": "40px" });
+
+/* the open roles grouped by team for the hero's board */
+const TEAM_OF = (t: string) =>
+  /designer/i.test(t) ? "Design" : /marketing|seo|content/i.test(t) ? "Marketing" : /manager|business/i.test(t) ? "Delivery" : "Engineering";
+const TEAMS = ["Engineering", "Design", "Marketing", "Delivery"]
+  .map((team) => [team, ROLES.filter((r) => TEAM_OF(r[0]) === team).map((r) => [r[0].split(",")[0], r[1]] as [string, string])] as [string, [string, string][]])
+  .filter(([, rs]) => rs.length);
 
 const apply = (t: string) => `mailto:hr@myenum.in?subject=${encodeURIComponent(`Application: ${t}`)}`;
 
@@ -24,19 +31,8 @@ export default function CareersPage() {
         lead="Join engineers, designers and growth specialists delivering enterprise software and digital products for clients in India, the UK and Germany. Office, hybrid and remote roles."
         primary={{ label: "View open positions", href: "#roles" }}
         secondary={{ label: "Send your CV", href: "mailto:hr@myenum.in?subject=Career%20enquiry" }}
-        slug="careers-hero" alt="MyEnum's list of open positions by team"
-        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={appWindow({
-          crumb: "MyEnum <i>/</i> <b>Open positions</b>", open: "Open", work: "Reviewing", done: "Interviewing", search: "Search roles",
-          cols: ["Team", "Role", "State", "Where"], side: [["Open", String(ROLES.length)], ["Engineering", "6"], ["Design", "2"], ["Marketing", "4"]],
-          rows: [
-            ["EN", 1, "Engineering", "Senior full stack developer", "Open", "Office"],
-            ["EN", 1, "Engineering", "Frontend developer, React", "Open", "Chennai"],
-            ["EN", 1, "Engineering", "Backend developer, Node.js", "Open", "Bangalore"],
-            ["DS", 3, "Design", "UI and UX designer", "Open", "Remote"],
-            ["MK", 4, "Marketing", "SEO specialist", "Open", "Remote"],
-            ["MK", 4, "Marketing", "Digital marketing specialist", "Open", "Office"],
-          ],
-        })} /></div>}
+        slug="careers-hero" alt="MyEnum's open positions grouped by team: engineering, design, marketing and delivery"
+        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={hiringBoard(TEAMS)} /></div>}
       />
 
       <Block id="why" label="Life at MyEnum" title="Meaningful work, real ownership">

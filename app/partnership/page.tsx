@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { HeroPair, Pair, Block, Cards, Steps, Statement, Faq } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
 import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
-import { freshdeskWindow, freshworksHub, migrationFiles, toggles } from "@/lib/fragments";
+import { freshworksHub, migrationFiles, toggles } from "@/lib/fragments";
+import { serviceDashboard } from "@/lib/dashboards";
 
 export const metadata: Metadata = {
   title: "Freshworks Partner | MyEnum - Implementation, Migration & Custom Apps",
@@ -24,8 +25,8 @@ export default function PartnershipPage() {
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
         secondary={{ label: "Explore the suite", href: "#suite" }}
         trust={["Implementation and migration", "Custom Marketplace apps", "Training and managed support"]}
-        slug="partnership-hero" alt="A Freshdesk ticket queue"
-        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(600)} data-ui-loop html={freshdeskWindow()} /></div>}
+        slug="partnership-hero" alt="Freshdesk service performance: first response time, resolution within SLA, satisfaction and tickets by channel"
+        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(580)} html={serviceDashboard()} /></div>}
       />
 
       <Block id="suite" label="The suite" title="Six Freshworks products, implemented to your process">

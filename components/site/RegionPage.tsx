@@ -1,7 +1,8 @@
 import { HeroPair, Pair, List } from "./Pair";
 import { Raw, v } from "./Raw";
 import { MAIN_ACTION, MAIN_HREF } from "./Arrow";
-import { appWindow, regionRing } from "@/lib/fragments";
+import { regionRing } from "@/lib/fragments";
+import { timezonePanel } from "@/lib/dashboards";
 
 export type Region = {
   name: string;
@@ -14,12 +15,12 @@ export type Region = {
   statement: [before: string, strong: string, after: string];
   hub: string;             // the diagram's centre: where the work is run from
   mode: string;            // how we meet there: "On site" or "Video"
+  tz: { city: string; ahead: number }; // the client city whose working day the hero compares, and the hours India is ahead of it
   note: { title: string; chip: string; lines: [string, string][] };
 };
 
 /* hero · 1 #work what we build there, beside the cities · 2 #why the time-zone note */
 export function RegionPage({ r, slug }: { r: Region; slug?: string }) {
-  const tones = [1, 3, 4, 2, 5, 1];
   return (
     <main id="top" className="bn-main">
       <HeroPair
@@ -29,13 +30,8 @@ export function RegionPage({ r, slug }: { r: Region; slug?: string }) {
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
         secondary={{ label: "Sectors we serve", href: "#work" }}
         slug={slug}
-        alt={`MyEnum's work across ${r.name}: ${r.cities.map((c) => c[0]).join(", ")}`}
-        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={v({ "--fit-max": "560px", "--ax": "max(28px, 50% - 280px)", "--ay": "40px" })} html={appWindow({
-          crumb: `MyEnum <i>/</i> <b>${r.name}</b>`, open: "Planning", work: "Building", done: "Live", search: "Find a city",
-          cols: ["City", "What we build there", "Stage", "Meet"],
-          side: [["Cities", String(r.cities.length)], ["Projects"], ["Visits"]],
-          rows: r.cities.map(([c, f], i) => [c.slice(0, 2).toUpperCase(), tones[i % tones.length], c, f, i < 2 ? "Building" : "Live", r.mode]),
-        })} /></div>}
+        alt={`The working day in ${r.tz.city} beside MyEnum's team in India, with the hours they share`}
+        media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={v({ "--fit-max": "560px", "--ax": "max(28px, 50% - 280px)", "--ay": "40px" })} html={timezonePanel({ market: r.name, city: r.tz.city, ahead: r.tz.ahead, cities: r.cities.map((c) => c[0]), mode: r.mode })} /></div>}
       />
 
       <Pair n={1} id="work" title={r.focusH2} label="Sectors"
