@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
 import { Raw, v } from "@/components/site/Raw";
 import { HeroPair, Pair, Block, Cards, Stats, Statement, Steps, Faq } from "@/components/site/Pair";
@@ -7,8 +8,8 @@ import { freshworksHub } from "@/lib/fragments";
 import { deliveryDashboard, clinicDashboard } from "@/lib/dashboards";
 
 export const metadata: Metadata = {
-  title: "MyEnum | Software Engineering & Digital Transformation Partner",
-  description: "MyEnum is a software engineering company building enterprise platforms, mobile products and commerce systems, and a registered Freshworks partner. Serving India, the UK and Germany since 2020.",
+  ...pageMeta("/", "MyEnum | Software Engineering Company and Maker of MyClinic",
+    "MyEnum builds enterprise software, mobile products and MyClinic clinic management software, and is a Freshworks partner serving India, the UK and Germany."),
   keywords: ["MyEnum", "software engineering company India", "custom software development", "enterprise software", "mobile app development", "Freshworks partner", "MyClinic", "digital transformation"],
 };
 

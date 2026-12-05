@@ -1,17 +1,41 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { HeroPair, Pair, Block, Cards, Statement, Faq } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
 import { clinicDashboard, whatsappBooking, clinicInvoice } from "@/lib/dashboards";
 
 export const metadata: Metadata = {
-  title: "MyClinic | Clinic Management Software with WhatsApp Booking, by MyEnum",
-  description: "MyClinic runs your whole clinic on one platform: WhatsApp booking, live token queues, digital prescriptions, patient records and billing. Free clinic website; full access from ₹7,000 a year.",
+  ...pageMeta("/product", "MyClinic by MyEnum | Clinic & Dental Management Software",
+    "MyClinic is clinic and dental management software: WhatsApp booking and reminders, records, prescriptions, billing and a patient portal. Free trial."),
   keywords: ["MyClinic", "clinic management software", "WhatsApp appointment booking", "OPD token queue", "digital prescription software", "EMR software India", "clinic billing software", "doctor appointment system", "healthcare software India"],
-  alternates: { canonical: "/product" },
 };
 
-/* hero + facts · #platform · #booking · #prescriptions · #records · #billing · #pricing · #security · #outcome · #faq
+/* hero + facts · #platform · #dental · #booking · #prescriptions · #records · #billing · #pricing · #security · #outcome · #faq
    Content follows the live product at myclinic.myenum.in (features, pricing, security). */
+
+/* SoftwareApplication markup names MyClinic as a product published by the MyEnum organization
+   (declared in app/layout.tsx), so search and AI engines connect the two. Prices match
+   myclinic.myenum.in/pricing (frontend/lib/pricing.ts in the MyClinics repo). No rating is
+   given because there are no collected reviews to cite. */
+const SOFTWARE = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://myenum.in/product#software",
+  name: "MyClinic",
+  alternateName: "MyClinic by MyEnum",
+  url: "https://myclinic.myenum.in",
+  description: "Clinic and dental clinic management software: WhatsApp booking and reminders, OPD token queue, digital prescriptions, patient records, billing, reports and a patient portal.",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Clinic management software",
+  operatingSystem: "Web browser, Android",
+  publisher: { "@id": "https://myenum.in/#organization" },
+  offers: [
+    { "@type": "Offer", name: "Website", price: 0, priceCurrency: "INR", url: "https://myclinic.myenum.in/pricing" },
+    { "@type": "Offer", name: "Full access, 1 year", price: 7000, priceCurrency: "INR", url: "https://myclinic.myenum.in/pricing" },
+    { "@type": "Offer", name: "Full access, 3 years", price: 18000, priceCurrency: "INR", url: "https://myclinic.myenum.in/pricing" },
+    { "@type": "Offer", name: "Lifetime access", price: 60000, priceCurrency: "INR", url: "https://myclinic.myenum.in/pricing" },
+  ],
+};
 
 const fit = (w: number) => v({ "--fit-max": `${w}px`, "--ax": `max(28px, 50% - ${w / 2}px)`, "--ay": "40px" });
 
@@ -42,6 +66,7 @@ const patients = `<div class="ui ui-panel ui-search" data-ui="search">
 export default function Page() {
   return (
     <main id="top" className="bn-main">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SOFTWARE) }} />
       <HeroPair
         kicker="MyClinic · by MyEnum"
         h1="Run your whole clinic on one platform"
@@ -70,6 +95,17 @@ export default function Page() {
           { icon: "store", title: "Clinic pharmacy", text: "Medicine stock by batch, with expiry and low-stock alerts, dispensing and billing." },
           { icon: "spark", title: "AI assistant", text: "Answers patient questions from your clinic's own information and books real slots." },
           { icon: "globe", title: "Free clinic website", text: "A Google-ready page with timings, services, reviews, map and WhatsApp booking." },
+        ]} />
+      </Block>
+
+      <Block id="dental" label="Dental clinics" title="Dental clinic management software, built in"
+        lead="Dental practices get a tooth chart for adult and primary teeth, X-ray records in the patient file, per-dentist schedules and WhatsApp reminders the evening before and an hour before each visit. Patients given portal access can sign in to see their appointments, prescriptions and bills, and each dentist gets a separate login."
+        aside={<a className="bn-btn bn-btn--line" href={`${SITE}/specialties/dental-clinic-software`}>MyClinic for dentists</a>}>
+        <Cards cols={4} items={[
+          { icon: "book", title: "What dental software does", text: "What dental clinic management software covers, and whether it is worth paying for.", href: `${SITE}/blog/what-is-dental-clinic-management-software`, go: "Read the guide" },
+          { icon: "clock", title: "Fewer missed appointments", text: "How reminders, confirmations and recall messages reduce no-shows in a dental clinic.", href: `${SITE}/blog/reduce-missed-dental-appointments`, go: "Read the guide" },
+          { icon: "users", title: "Several dentists, one clinic", text: "Separate schedules and logins for each dentist without double bookings.", href: `${SITE}/blog/manage-multiple-dentists-in-one-clinic`, go: "Read the guide" },
+          { icon: "check", title: "Choosing dental software", text: "What to check before you buy, and what dental software costs in India.", href: `${SITE}/blog/how-to-choose-dental-clinic-software`, go: "Read the checklist" },
         ]} />
       </Block>
 
@@ -121,6 +157,7 @@ export default function Page() {
       <Block id="faq" title="Frequently asked questions" lead="What clinics ask before switching to MyClinic."
         aside={<a className="bn-btn bn-btn--ink" href={TRIAL.href}>{TRIAL.label}</a>}>
         <Faq items={[
+          ["Is MyClinic suitable for dental clinics?", "Yes. It has an FDI tooth chart for permanent and primary teeth, X-ray findings and image folders in the patient record, per-dentist schedules and logins, and WhatsApp reminders. It does not have chair-level scheduling or a lab-work tracker."],
           ["Who is MyClinic for?", "Independent doctors, dental and specialty clinics, polyclinics and multi-branch clinics in India, including general physicians, paediatricians, dermatologists, eye clinics, physiotherapy, Ayurveda and homeopathy."],
           ["How quickly can we start?", "The same day. Create your clinic online, get your Clinic ID automatically and start taking bookings; there is no setup fee and no card needed at signup."],
           ["Do we need to install anything?", "No. MyClinic runs in the browser on PCs, laptops, tablets and phones, and as an installable app on Android. Patients only need WhatsApp."],

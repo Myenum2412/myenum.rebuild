@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { getMergedKeywords } from "@/src/seo/defaultKeywords";
+import { pageMeta } from "@/lib/seo";
 import { LegalPage } from "@/components/site/LegalPage";
 import privacy from "@/lib/legal/privacy.json";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | MyEnum Agency - Data Protection & Privacy Statement",
-  description: "MyEnum Agency Privacy Policy. Learn how we collect, use, store, and protect your personal information. We are committed to data protection and privacy compliance.",
-  keywords: getMergedKeywords("/privacy"),
+  ...pageMeta("/privacy", "Privacy Policy | MyEnum",
+    "How MyEnum collects, uses, stores and protects personal information, and the choices you have about your data."),
 };
 
 export default function PrivacyPolicy() {

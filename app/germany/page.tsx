@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { getMergedKeywords } from "@/src/seo/defaultKeywords";
+import { pageMeta } from "@/lib/seo";
 import { RegionPage, type Region } from "@/components/site/RegionPage";
 
 export const metadata: Metadata = {
-  title: "Software Development Company in Germany | MyEnum Agency - Berlin, Munich, Hamburg",
-  description: "Professional software development company serving Germany. Custom software, web development, mobile apps, and digital marketing for businesses in Berlin, Munich, Hamburg, Frankfurt, and across Germany.",
-  keywords: getMergedKeywords('/germany'),
+  ...pageMeta("/germany", "Software Development Company for Germany | MyEnum",
+    "Custom software, web platforms and mobile apps for businesses in Germany, from Berlin, Munich and Hamburg to Frankfurt, delivered by MyEnum."),
 };
 
 const REGION: Region = {

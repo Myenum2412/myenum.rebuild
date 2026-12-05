@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   keywords: ["MyEnum", "software engineering company", "custom software development", "enterprise software", "web platform development", "mobile app development", "Freshworks partner", "digital transformation", "MyClinic", "clinic management software"],
   icons: { icon: "/iconc.webp", apple: "/iconc.webp" },
   openGraph: {
-    type: "website", siteName: "MyEnum", url: SITE,
+    type: "website", siteName: "MyEnum",
     title: "MyEnum | Software Engineering & Digital Transformation Partner",
     description: "Enterprise software, digital products and Freshworks solutions for organisations in India, the UK and Germany.",
     images: [{ url: "/iconc.webp", width: 500, height: 500, alt: "MyEnum" }],
@@ -48,6 +48,7 @@ export const metadata: Metadata = {
 const ORGANIZATION = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE}/#organization`,
   name: "MyEnum",
   alternateName: "MyEnum Agency",
   url: SITE,
@@ -67,6 +68,9 @@ const ORGANIZATION = {
     availableLanguage: ["English", "Tamil", "Hindi"],
     hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
   },
+  /* MyClinic is MyEnum's product; naming it here ties the two entities together for search
+     engines and AI answer engines. */
+  brand: { "@type": "Brand", name: "MyClinic", url: "https://myclinic.myenum.in" },
   sameAs: [
     "https://www.facebook.com/p/My-enum-61572140267076/",
     "https://www.instagram.com/myenum.in/",

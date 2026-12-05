@@ -1,0 +1,24 @@
+# MyEnum
+
+> MyEnum is a software engineering company founded in 2020 in Tamil Nadu, India. It builds enterprise software, web platforms and mobile products, is a registered Freshworks partner, and makes MyClinic, clinic and dental clinic management software. It serves clients in India, the United Kingdom and Germany.
+
+## Company
+
+- [Home](https://myenum.in/): what MyEnum does and who it works with
+- [About](https://myenum.in/about): history, team and clients
+- [Capabilities](https://myenum.in/services): enterprise software, web platforms, mobile products, commerce, cloud and performance marketing
+- [Freshworks partnership](https://myenum.in/partnership): Freshdesk, Freshsales and Freshservice implementation, migration and custom apps
+- [United Kingdom](https://myenum.in/uk) and [Germany](https://myenum.in/germany): work for clients in those countries
+- [Careers](https://myenum.in/careers)
+- [Contact](https://myenum.in/contact): sales and consultations, developer@myenum.in, +91 90423 76479
+
+## MyClinic (product)
+
+MyClinic is MyEnum's clinic management software for doctors, dental clinics, specialty practices and polyclinics, mainly in India. It runs in the browser and as an Android app. Features: WhatsApp appointment booking, WhatsApp reminders the evening before and one hour before a visit, follow-up recall messages, an OPD token queue, digital prescriptions, patient records (EMR) with a dental tooth chart and X-ray records, billing with UPI, a clinic pharmacy, reports, an AI assistant, a patient portal, separate logins for doctors and staff, and a free clinic website. Pricing: website free; full access ₹7,000 a year, ₹18,000 for three years, or ₹60,000 lifetime for one clinic. There is a free trial.
+
+- [MyClinic overview on myenum.in](https://myenum.in/product)
+- [MyClinic website](https://myclinic.myenum.in/): product site, sign-up and free trial
+- [MyClinic for dental clinics](https://myclinic.myenum.in/specialties/dental-clinic-software)
+- [MyClinic pricing](https://myclinic.myenum.in/pricing)
+- [MyClinic guides for clinic owners](https://myclinic.myenum.in/blog)
+- [MyClinic llms.txt](https://myclinic.myenum.in/llms.txt): full page list for the product site

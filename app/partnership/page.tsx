@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { HeroPair, Pair, Block, Cards, Steps, Statement, Faq } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
 import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
@@ -6,8 +7,8 @@ import { freshworksHub, migrationFiles, toggles } from "@/lib/fragments";
 import { serviceDashboard } from "@/lib/dashboards";
 
 export const metadata: Metadata = {
-  title: "Freshworks Partner | MyEnum - Implementation, Migration & Custom Apps",
-  description: "MyEnum is a registered Freshworks partner. We implement Freshdesk, Freshsales, Freshservice and the wider suite, migrate data without downtime and build custom integrations.",
+  ...pageMeta("/partnership", "Freshworks Partner | MyEnum Implementation & Migration",
+    "MyEnum is a registered Freshworks partner: Freshdesk, Freshsales and Freshservice implementation, data migration and custom integrations."),
   keywords: ["Freshworks partner", "Freshworks implementation partner", "Freshdesk implementation", "Freshsales CRM setup", "Freshservice ITSM", "Freshworks migration", "Freshworks custom apps", "MyEnum"],
 };
 

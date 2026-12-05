@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { HeroPair, Block, Cards, Steps, List, Statement } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
 import { hiringBoard } from "@/lib/dashboards";
 import { ROLES } from "@/lib/roles";
 
 export const metadata: Metadata = {
-  title: "Careers at MyEnum | Engineering, Design & Marketing Roles",
-  description: "Build enterprise software, digital products and growth programmes with MyEnum. Open roles in engineering, design and marketing, in Chennai, Bangalore, our office or remote.",
+  ...pageMeta("/careers", "Careers at MyEnum | Engineering, Design & Marketing Roles",
+    "Open roles at MyEnum in engineering, design and marketing, based in Chennai, Bangalore or remote. Build enterprise software and digital products."),
   keywords: ["careers at MyEnum", "MyEnum jobs", "software engineer jobs India", "React developer jobs", "Node.js developer jobs", "Flutter developer jobs", "UI UX designer jobs", "digital marketing jobs", "IT jobs Chennai", "remote developer jobs"],
 };
 

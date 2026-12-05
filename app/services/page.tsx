@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { getMergedKeywords } from "@/src/seo/defaultKeywords";
+import { pageMeta } from "@/lib/seo";
 import { Raw, v } from "@/components/site/Raw";
 import { HeroPair, Pair, Block, Cards, Steps, Statement, Faq } from "@/components/site/Pair";
 import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
 import { terminalRun } from "@/lib/fragments";
 
 export const metadata: Metadata = {
-  title: "Capabilities | MyEnum - Enterprise Software, Digital Products & Growth Engineering",
-  description: "MyEnum's capabilities: enterprise software, web platforms, mobile products, digital commerce, cloud engineering and performance marketing, delivered by one accountable team.",
-  keywords: getMergedKeywords("/services"),
+  ...pageMeta("/services", "Capabilities | MyEnum Enterprise Software & Digital Products",
+    "MyEnum's capabilities: enterprise software, web platforms, mobile products, digital commerce, cloud engineering and performance marketing."),
 };
 
 const lanes = JSON.stringify({

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { getMergedKeywords } from "@/src/seo/defaultKeywords";
+import { pageMeta } from "@/lib/seo";
 import { HeroPair, Pair, List } from "@/components/site/Pair";
 import { MAIN_ACTION } from "@/components/site/Arrow";
 
 export const metadata: Metadata = {
-  title: "Contact MyEnum | Schedule a Consultation",
-  description: "Speak with MyEnum about enterprise software, digital products, Freshworks or growth programmes. Schedule a free consultation with a senior engineer.",
-  keywords: getMergedKeywords("/contact"),
+  ...pageMeta("/contact", "Contact MyEnum | Schedule a Consultation",
+    "Talk to MyEnum about enterprise software, digital products, Freshworks or MyClinic. Schedule a free consultation with a senior engineer."),
 };
 
 /* hero (the ways to reach us) · #enquiry the form. system.js checks the form and posts it to /api/contact (Resend). */

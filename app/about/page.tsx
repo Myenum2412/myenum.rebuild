@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { HeroPair, Pair, Block, Cards, Stats, Statement } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
 import { ClientTiles } from "@/components/site/ClientLogos";
@@ -8,20 +9,9 @@ import { engagementTimeline } from "@/lib/dashboards";
 import { ROLES } from "@/lib/roles";
 
 export const metadata: Metadata = {
-  title: "About MyEnum | Software Engineering Company Since 2020",
-  description: "MyEnum is a software engineering company founded in 2020 in Tamil Nadu, India, delivering enterprise software, digital products and Freshworks consulting for clients in India, the UK and Germany.",
+  ...pageMeta("/about", "About MyEnum | Software Engineering Company Since 2020",
+    "MyEnum is a software engineering company founded in 2020 in Tamil Nadu, India, building enterprise software, MyClinic and Freshworks solutions."),
   keywords: ['about MyEnum Agency', 'software development company India', 'web development company Tamil Nadu', 'digital agency India', 'MyEnum team'],
-  openGraph: {
-    title: 'About MyEnum',
-    description: 'A software engineering company founded in 2020, serving clients in India, the UK and Germany.',
-    url: 'https://myenum.in/about',
-    siteName: 'MyEnum Agency',
-    type: 'website',
-    images: [{ url: '/iconc.webp', width: 1200, height: 630, alt: 'About MyEnum Agency - Software & Digital Solutions' }]
-  },
-  twitter: { card: 'summary_large_image', title: 'About MyEnum', description: 'A software engineering company founded in 2020, serving clients in India, the UK and Germany.' },
-  alternates: { canonical: 'https://myenum.in/about' },
-  robots: { index: true, follow: true },
 };
 
 /* hero + facts · #mission statement · #figures · #values · #team · #clients */
