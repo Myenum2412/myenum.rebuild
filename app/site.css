@@ -624,3 +624,21 @@ a.bn-cardx:hover .bn-cardx__go::after { transform: translateX(4px); }
   .bn-root .bn-visual > .stage:has(.dx) { padding: 20px 14px; }
   .dx-teams:has(.dx-team:nth-child(4)) { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* MyClinic panels: a WhatsApp conversation and an itemised bill */
+.dx-chat { list-style: none; margin: 0; padding: 4px 0 0; display: grid; gap: 8px; }
+.dx-msg { display: grid; gap: 3px; max-width: 82%; padding: 9px 12px 7px; border-radius: 14px; font-size: 12.5px; animation: dx-msg .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 350ms + 300ms); }
+.dx-msg time { justify-self: end; font: 500 9.5px/1 var(--font-mono); color: var(--dx-muted); }
+.dx-msg--in { justify-self: start; background: var(--dx-soft); border-bottom-left-radius: 4px; }
+.dx-msg--out { justify-self: end; background: #d8f3ea; border-bottom-right-radius: 4px; }
+@keyframes dx-msg { from { opacity: 0; transform: translateY(6px); } }
+.dx-inv { list-style: none; margin: 0; padding: 0; display: grid; }
+.dx-inv li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--dx-line); }
+.dx-inv li div { display: grid; gap: 1px; }
+.dx-inv li span { font-size: 11px; color: var(--dx-muted); }
+.dx-inv em { font: 600 13px/1 var(--font-mono); font-style: normal; }
+.dx-inv__total { display: flex; justify-content: space-between; align-items: baseline; }
+.dx-inv__total b { font: 700 24px/1 var(--font-display); letter-spacing: -.02em; }
+.dx-inv__pay { display: flex; flex-wrap: wrap; gap: 6px; }
+.dx-chipx.is-on { background: var(--dx-deep); border-color: var(--dx-deep); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .dx-msg { animation: none; } }

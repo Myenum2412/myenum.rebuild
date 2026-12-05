@@ -59,7 +59,7 @@ export default function Home() {
       </Block>
 
       <Pair n={2} id="product" label="Our product" title="MyClinic: clinic operations, unified"
-        lead="Our own healthcare platform brings appointments, patient records, prescriptions and reporting into a single workspace for the front desk and the doctor."
+        lead="Our own clinic management software runs appointments, live token queues, prescriptions, records and billing on one platform, with WhatsApp booking for patients. Free clinic website; full access from ₹7,000 a year."
         link={{ label: "Discover MyClinic", href: "/product" }}
         slug="home-myclinic" alt="MyClinic's day at a glance: appointments, check-ins, bookings by hour and the patient queue"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={clinicDashboard()} /></div>} />

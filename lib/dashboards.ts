@@ -137,3 +137,39 @@ export function timezonePanel(o: { market: string; city: string; ahead: number; 
   ${kpis([["Live overlap", `${(ov[1] - ov[0]).toFixed(1).replace(/\.0$/, "")}<small>h</small>`, "Calls and reviews"], ["India ahead of " + o.city, `${o.ahead.toFixed(1).replace(/\.0$/, "")}<small>h</small>`, "Work ready by morning"], ["Cities served", String(o.cities.length), o.cities.slice(0, 3).join(", ")]])}
 </div>`;
 }
+
+/* MyClinic: a patient books and gets a live token on WhatsApp */
+export function whatsappBooking() {
+  const msgs: [who: "in" | "out", text: string, time: string][] = [
+    ["in", "Hi, I'd like to see Dr. Kavitha tomorrow morning.", "18:02"],
+    ["out", "Slots tomorrow with Dr. Kavitha: 10:00, 10:30, 11:15. Reply with a time.", "18:02"],
+    ["in", "10:30 please", "18:03"],
+    ["out", "Booked for 10:30. Your token is 14. We'll remind you 1 hour before, with a live queue link.", "18:03"],
+  ];
+  return `<div class="dx dx--chat" role="presentation">
+  ${head("MyClinic · WhatsApp booking", "Sunrise Family Clinic", `<span class="dx-chipx">Token 14</span>`)}
+  <ul class="dx-chat">
+${msgs.map(([w, t, time], i) => `    <li class="dx-msg dx-msg--${w}" style="--i:${i}"><span>${esc(t)}</span><time>${time}</time></li>`).join("\n")}
+  </ul>
+</div>`;
+}
+
+/* MyClinic: an itemised bill with UPI */
+export function clinicInvoice() {
+  const items: [string, string, number][] = [
+    ["Consultation", "Dr. Kavitha", 400],
+    ["Blood sugar test", "In-house lab", 150],
+    ["Pharmacy", "3 medicines", 236],
+  ];
+  const total = items.reduce((a, i) => a + i[2], 0);
+  const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+  return `<div class="dx" role="presentation">
+  ${head("MyClinic · Billing", "Invoice INV-0482", `<span class="dx-pill dx-pill--live">Paid by UPI</span>`)}
+  <ul class="dx-inv">
+${items.map(([n, s, a]) => `    <li><div><b>${esc(n)}</b><span>${esc(s)}</span></div><em>${inr(a)}</em></li>`).join("\n")}
+  </ul>
+  <div class="dx-inv__total"><span>Total</span><b>${inr(total)}</b></div>
+  <div class="dx-inv__pay">${["UPI QR", "Razorpay link", "Card", "Cash"].map((p, i) => `<span class="dx-chipx${i === 0 ? " is-on" : ""}">${p}</span>`).join("")}</div>
+  <div class="dx__sec"><span class="dx__label">Receipt sent on WhatsApp</span><span class="dx__meta">PDF · 58 or 80 mm print</span></div>
+</div>`;
+}
