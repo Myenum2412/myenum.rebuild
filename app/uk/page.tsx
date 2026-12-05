@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 const REGION: Region = {
   "name": "United Kingdom",
-  "h1": "Software development for the UK",
-  "lead": "Custom software, websites, apps and marketing for UK companies, from a team 4.5 hours ahead that works while you sleep.",
+  "h1": "Software engineering for UK organisations",
+  "lead": "Enterprise software, digital products and growth programmes for UK businesses, delivered by a team whose working day runs ahead of yours, so progress is waiting each morning.",
   "cities": [
     [
       "London",
@@ -38,38 +38,38 @@ const REGION: Region = {
       "Professional services software"
     ]
   ],
-  "focusH2": "Our work for UK clients",
+  "focusH2": "Sectors we serve in the UK",
   "work": [
     [
       "Fintech software",
-      "Finance tools built with security first."
+      "Secure financial platforms and internal tools."
     ],
     [
       "E-commerce",
-      "Online stores and retail systems."
+      "Commerce platforms and retail operations systems."
     ],
     [
       "Healthcare IT",
-      "Software for clinics and care providers."
+      "Practice and care management software."
     ],
     [
       "Education technology",
-      "Learning platforms and school systems."
+      "Learning platforms and school administration."
     ],
     [
-      "Local SEO",
-      "Found by buyers across the UK."
+      "Search visibility",
+      "Local and national SEO for UK buyers."
     ],
     [
-      ".co.uk websites",
-      "Fast sites for the UK market."
+      "Corporate websites",
+      "High-performance .co.uk sites."
     ]
   ],
-  "statementLabel": "Why a team in India",
+  "statementLabel": "A delivery model that works around the clock",
   "statement": [
-    "We are 4.5 hours ahead, so the work you send at the end of your day is ",
+    "Our team is 4.5 hours ahead of London, so the work you brief at the end of your day is ",
     "done by your morning",
-    ", and we handle data to GDPR standards."
+    ", with data handled to GDPR standards."
   ],
   "hub": "MyEnum, India",
   "mode": "Video",

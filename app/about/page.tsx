@@ -1,28 +1,29 @@
 import type { Metadata } from "next";
-import { HeroPair, Pair, Block, Steps } from "@/components/site/Pair";
+import { HeroPair, Pair, Block, Cards, Stats, Statement } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
 import { ClientTiles } from "@/components/site/ClientLogos";
 import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
 import { projectsWindow, toggles } from "@/lib/fragments";
+import { ROLES } from "@/lib/roles";
 
 export const metadata: Metadata = {
-  title: "About Us | MyEnum Agency - Trusted Software & Digital Marketing Company India",
-  description: "Learn about MyEnum Agency - your trusted partner for software development, web development, mobile apps, SaaS products, and digital marketing solutions. Complete business solutions under one roof.",
+  title: "About MyEnum | Software Engineering Company Since 2020",
+  description: "MyEnum is a software engineering company founded in 2020 in Tamil Nadu, India, delivering enterprise software, digital products and Freshworks consulting for clients in India, the UK and Germany.",
   keywords: ['about MyEnum Agency', 'software development company India', 'web development company Tamil Nadu', 'digital agency India', 'MyEnum team'],
   openGraph: {
-    title: 'About Us | MyEnum Agency',
-    description: 'Learn about MyEnum Agency - your trusted partner for software development, web development, mobile apps, and digital marketing solutions.',
+    title: 'About MyEnum',
+    description: 'A software engineering company founded in 2020, serving clients in India, the UK and Germany.',
     url: 'https://myenum.in/about',
     siteName: 'MyEnum Agency',
     type: 'website',
     images: [{ url: '/iconc.webp', width: 1200, height: 630, alt: 'About MyEnum Agency - Software & Digital Solutions' }]
   },
-  twitter: { card: 'summary_large_image', title: 'About Us | MyEnum Agency', description: 'Learn about MyEnum Agency - your trusted partner for software development, web development, mobile apps, and digital marketing solutions.' },
+  twitter: { card: 'summary_large_image', title: 'About MyEnum', description: 'A software engineering company founded in 2020, serving clients in India, the UK and Germany.' },
   alternates: { canonical: 'https://myenum.in/about' },
   robots: { index: true, follow: true },
 };
 
-/* hero + facts · #work three cards · #team engineers in your team · #clients logos */
+/* hero + facts · #mission statement · #figures · #values · #team · #clients */
 
 const fit = (w: number) => v({ "--fit-max": `${w}px`, "--ax": `max(28px, 50% - ${w / 2}px)`, "--ay": "40px" });
 
@@ -30,36 +31,50 @@ export default function AboutPage() {
   return (
     <main id="top" className="bn-main">
       <HeroPair
-        kicker="Building software since 2020"
-        h1="A software agency from India"
-        lead="Engineers, designers and marketers in one office, building software, apps and websites for clients in India, the UK and Germany."
+        kicker="About MyEnum"
+        h1="Engineering partners to ambitious organisations"
+        lead="Founded in Tamil Nadu in 2020, MyEnum brings engineers, designers and growth specialists together in one team, delivering software for clients in India, the United Kingdom and Germany."
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
-        secondary={{ label: "See open roles", href: "/careers" }}
-        slug="about-hero" alt="MyEnum's project board: websites, apps and campaigns in progress"
+        secondary={{ label: "Join our team", href: "/careers" }}
+        slug="about-hero" alt="MyEnum's delivery board: platforms, apps and campaigns in progress"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} data-ui-loop html={projectsWindow()} /></div>}
         facts={[
-          ["2020", "The year MyEnum started, in Tamil Nadu"],
-          ["India, UK, Germany", "Where our clients are"],
-          ["Tamil, English, Hindi", "The languages we answer the phone in"],
+          ["Founded 2020", "Headquartered in Tamil Nadu, India"],
+          ["Three markets", "India, the United Kingdom and Germany"],
+          ["Multilingual", "Consulting in English, Tamil and Hindi"],
         ]}
       />
 
-      <Block id="work" label="How we work" title="How we work with you">
-        <Steps items={[
-          { title: "Short sprints", text: "Each sprint ends with a release you can click through and comment on." },
-          { title: "Tests on every release", text: "Automated tests catch bugs before your users do." },
-          { title: "One team", text: "Design, code and marketing sit in the same room, so nothing is lost in a hand-over." },
+      <Statement id="mission" label="Our mission">
+        To give every organisation we serve <em>technology it can rely on</em>: built with care, explained with clarity and supported for the long term.
+      </Statement>
+
+      <Block id="values" label="What we stand for" title="The principles behind every engagement">
+        <Cards cols={4} items={[
+          { icon: "shield", title: "Accountability", text: "One team owns the outcome from discovery to support. No hand-offs, no gaps." },
+          { icon: "check", title: "Engineering quality", text: "Code review, automated testing and documentation on every release." },
+          { icon: "spark", title: "Transparency", text: "Written scope and estimates, and a working release to review every sprint." },
+          { icon: "globe", title: "Long-term partnership", text: "We support, evolve and scale what we build as your organisation grows." },
         ]} />
       </Block>
 
-      <Pair n={2} id="team" title="Engineers inside your team"
-        lead="When you need more hands, our engineers join your stand-ups and work in your repository and task board."
+      <Pair n={2} id="team" label="Team extension" title="Senior engineers, embedded in your team"
+        lead="When your roadmap needs more capacity, our engineers join your stand-ups and work in your repositories and task boards, aligned to your standards."
         alt="A team setup with daily stand-ups, your repository and your task board switched on"
         link={{ label: MAIN_ACTION, href: MAIN_HREF }}
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(380)} html={toggles("Team setup", [["Daily stand-up with you", "On your call, 15 minutes", true], ["Your repository", "GitHub or GitLab", true], ["Your task board", "Jira, Trello or ours", true], ["Weekend cover", "On request", false]])} /></div>} />
 
-      <Block id="clients" label="Clients" title="Teams we work with"
-        lead="Clinics, shops, factories and schools, mostly in Tamil Nadu and Kerala.">
+      <section className="bn-card" id="figures" aria-label="MyEnum in figures">
+        <Stats items={[
+          [<>2020</>, "The year MyEnum was founded"],
+          [<>3</>, "Markets served across two continents"],
+          [<>3</>, "Working languages: English, Tamil and Hindi"],
+          [<>{ROLES.length}</>, "Open roles across engineering, design and marketing"],
+        ]} />
+      </section>
+
+      <Block id="clients" dark label="Clients" title="The organisations we work with"
+        lead="Healthcare providers, manufacturers, retailers, schools and service firms across India and beyond.">
         <ClientTiles />
       </Block>
     </main>

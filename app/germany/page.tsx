@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 const REGION: Region = {
   "name": "Germany",
-  "h1": "Software development for Germany",
-  "lead": "Custom software, websites, apps and marketing for German companies, built to GDPR and with German-speaking project managers.",
+  "h1": "Software engineering for German enterprises",
+  "lead": "Digitalisation, enterprise software and digital products for the Mittelstand and growing German companies, engineered to GDPR requirements with structured, well-documented delivery.",
   "cities": [
     [
       "Berlin",
@@ -38,7 +38,7 @@ const REGION: Region = {
       "Consulting and retail tech"
     ]
   ],
-  "focusH2": "Our work for German clients",
+  "focusH2": "Sectors we serve in Germany",
   "work": [
     [
       "Mittelstand digitalisation",
@@ -65,11 +65,11 @@ const REGION: Region = {
       "Found on Google.de."
     ]
   ],
-  "statementLabel": "Why us in Germany",
+  "statementLabel": "Close collaboration across time zones",
   "statement": [
-    "We work to DSGVO and GDPR, with German-speaking project managers, only ",
+    "We work to DSGVO and GDPR requirements and are only ",
     "3.5 hours ahead",
-    ", so calls happen in your working day."
+    ", so reviews and calls happen within your working day."
   ],
   "hub": "MyEnum, India",
   "mode": "Video",

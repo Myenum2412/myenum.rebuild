@@ -8,5 +8,5 @@ export function Arrow() {
 }
 
 /* the one main action, word for word everywhere it appears (nav, heroes, the close) */
-export const MAIN_ACTION = "Book a free consultation";
+export const MAIN_ACTION = "Schedule a consultation";
 export const MAIN_HREF = "/contact#enquiry";

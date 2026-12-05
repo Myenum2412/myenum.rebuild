@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { HeroPair, Pair, Block, Steps } from "@/components/site/Pair";
+import { HeroPair, Pair, Block, Cards, Statement, Faq } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
 import { clinicWindow, clinicCalendar, storeStat } from "@/lib/fragments";
 
 export const metadata: Metadata = {
-  title: "The Doctor Pro - Best Clinic Management Software in India",
-  description: "The Doctor Pro helps clinics manage patients, appointments, prescriptions, and reports efficiently. All-in-one clinic management software trusted across India.",
+  title: "The Doctor Pro | Clinic Management Platform by MyEnum",
+  description: "The Doctor Pro unifies appointments, patient records, prescriptions and reporting in one secure platform for clinics, engineered and supported by MyEnum.",
   keywords: ["Doctor Pro", "clinic management software", "EMR software", "hospital management system", "doctor appointment system", "patient management software", "healthcare software India"],
 };
 
-/* hero + facts · #features · #patients · #prescriptions · #reports · #schedule */
+/* hero + facts · #platform · #patients · #prescriptions · #reports · #schedule · #outcome · #faq */
 
 const fit = (w: number) => v({ "--fit-max": `${w}px`, "--ax": `max(28px, 50% - ${w / 2}px)`, "--ay": "40px" });
 
-const DEMO = { label: "Book a demo", href: "/contact#enquiry" };
+const DEMO = { label: "Request a demo", href: "/contact#enquiry" };
 
 const rx = `<div class="ui ui-panel ui-checks" data-ui="checklist">
   <div class="ui-checks__head"><div class="ui-title">Saved prescription · Fever</div><span class="ui-spacer"></span><div class="ui-meta">3 medicines</div></div>
@@ -45,48 +45,62 @@ export default function Page() {
   return (
     <main id="top" className="bn-main">
       <HeroPair
-        kicker="The Doctor Pro, made by MyEnum"
-        h1="Clinic software for Indian doctors"
-        lead="The Doctor Pro keeps patients, appointments, prescriptions and reports in one place, so the front desk and the doctor work from the same day."
+        kicker="The Doctor Pro · by MyEnum"
+        h1="The clinic management platform built for modern practice"
+        lead="The Doctor Pro unifies appointments, patient records, prescriptions and reporting in one secure workspace, so the front desk and the doctor run the day from the same screen."
         primary={DEMO}
-        secondary={{ label: "See the features", href: "#features" }}
-        slug="product-hero" alt="The Doctor Pro's list of today's appointments"
+        secondary={{ label: "Explore the platform", href: "#platform" }}
+        slug="product-hero" alt="The Doctor Pro's schedule of today's appointments"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} data-ui-loop html={clinicWindow()} /></div>}
         facts={[
-          ["One window", "Front desk and doctor share the same day"],
-          ["Built in-house", "You talk to the developers who wrote it"],
-          ["Free demo", "We set it up with your clinic's own data"],
+          ["One workspace", "Front desk and doctor share one live schedule"],
+          ["Engineered in-house", "Supported directly by the team that built it"],
+          ["Guided demo", "Configured around your clinic's own workflow"],
         ]}
       />
 
-      <Block id="features" label="Features" title="What The Doctor Pro does">
-        <Steps items={[
-          { title: "Patients", text: "Add, edit and look up patient details and their full visit history." },
-          { title: "Prescriptions", text: "Reuse saved prescriptions and keep your medicine list current." },
-          { title: "Reports", text: "Dashboards on visits, patients and income, day by day." },
+      <Block id="platform" label="Platform" title="Everything a clinic runs on, in one place">
+        <Cards cols={4} items={[
+          { icon: "clock", title: "Scheduling", text: "Appointments, follow-ups and each doctor's day on one shared calendar." },
+          { icon: "users", title: "Patient records", text: "Complete visit history, prescriptions and reports in a single profile." },
+          { icon: "health", title: "Prescriptions", text: "Saved templates and a maintained medicine list for faster consultations." },
+          { icon: "chart", title: "Practice insights", text: "Visits, new patients and revenue, tracked day by day and month by month." },
         ]} />
       </Block>
 
-      <Pair n={2} id="patients" title="Finds any patient in seconds"
-        lead="Type a few letters and the record opens, with every visit, prescription and report."
+      <Pair n={2} id="patients" label="Patient records" title="Any patient record, in seconds"
+        lead="Type a few letters and the full record opens, with every visit, prescription and report, so consultations start informed."
         alt="The Doctor Pro's patient search finding three patients named Meena"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(400)} html={patients} /></div>} />
 
-      <Pair n={1} id="prescriptions" title="Saves your usual prescriptions"
-        lead="Save a prescription once, reuse it for the next patient with the same complaint, and edit it in a click."
+      <Pair n={1} id="prescriptions" label="Prescriptions" title="Consistent prescriptions, written faster"
+        lead="Save a prescription once, reuse it for the next patient with the same condition and adjust it in a click."
         alt="A saved fever prescription with three medicines"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(400)} html={rx} /></div>} />
 
-      <Pair n={2} id="reports" title="Shows how the clinic is doing"
-        lead="Visits, new patients and income, charted for the last two weeks and every month before."
+      <Pair n={2} id="reports" label="Insights" title="A clear view of practice performance"
+        lead="Visits, new registrations and revenue, charted for the last two weeks and every month before, ready for planning decisions."
         alt="A chart of patients seen over the last 14 days"
         media={<div className="stage stage--fade-br"><Raw className="at-corner" style={v({ "--ax": "28px", "--ay": "40px" })} html={visits} /></div>} />
 
-      <Pair n={1} id="schedule" title="Appointments and follow-ups on one calendar"
-        lead="Book visits, plan follow-ups and see each doctor&rsquo;s day, with the patient&rsquo;s record one click away."
+      <Pair n={1} id="schedule" label="Scheduling" title="Every appointment and follow-up, coordinated"
+        lead="Book visits, plan follow-ups and balance each doctor&rsquo;s day, with the patient&rsquo;s record one click away."
         link={DEMO}
         slug="product-schedule" alt="The Doctor Pro's monthly appointment calendar"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(440)} html={clinicCalendar()} /></div>} />
+
+      <Statement id="outcome" label="Why clinics choose it">
+        Less time on administration, <em>more time with patients</em>, and one reliable record of every visit.
+      </Statement>
+
+      <Block id="faq" title="Frequently asked questions" lead="What clinics ask before adopting The Doctor Pro."
+        aside={<a className="bn-btn bn-btn--ink" href={DEMO.href}>{DEMO.label}</a>}>
+        <Faq items={[
+          ["Who is The Doctor Pro designed for?", "Independent clinics and multi-doctor practices that want appointments, records, prescriptions and reporting in one system."],
+          ["How is it set up for our clinic?", "Our team configures the platform around your workflow during a guided demo and onboarding, and trains your front desk and doctors."],
+          ["Who supports the platform?", "The engineers who built The Doctor Pro support it directly, so issues reach the people who can resolve them."],
+        ]} />
+      </Block>
     </main>
   );
 }

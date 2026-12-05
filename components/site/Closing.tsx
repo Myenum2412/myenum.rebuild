@@ -18,35 +18,37 @@ export function Closing() {
       <div className="bn-close">
         <div className="bn-card is-dark bn-close__cta">
           <div style={{ display: "grid", gap: 14 }}>
-            <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />Free first call</span>
-            <h2 id="close-h">Plan your project with our engineers</h2>
-            <p className="bn-muted">Monday to Friday, 9:00 to 18:00 IST. We talk in English, Tamil or Hindi.</p>
+            <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />Start a conversation</span>
+            <h2 id="close-h">Have a product, platform or process to modernise?</h2>
+            <p className="bn-muted">Speak with a senior engineer, not a sales script. The first consultation and a written estimate are free.</p>
           </div>
           <div className="bn-btns"><a className="bn-btn bn-btn--acc bn-btn--lg" href={MAIN_HREF}>{MAIN_ACTION}<Arrow /></a></div>
         </div>
         <div className="bn-card is-acc bn-close__contact">
-          <h3 style={{ marginBottom: 6 }}>Talk to us</h3>
+          <h3 style={{ marginBottom: 6 }}>Reach our team directly</h3>
           <a href="mailto:developer@myenum.in">Email <span>developer@myenum.in</span></a>
           <a href="tel:+919042376479">Phone <span>+91 90423 76479</span></a>
-          <a href="https://wa.me/919042376479">WhatsApp <span>Chat now</span></a>
+          <a href="https://wa.me/919042376479">WhatsApp <span>Message us</span></a>
+          <p style={{ marginTop: "auto", paddingTop: 10, fontWeight: 600, opacity: .75 }}>Monday to Friday, 9:00 to 18:00 IST</p>
         </div>
       </div>
       <div className="bn-card is-dark bn-foot" style={{ marginTop: "var(--bn-gap)" }}>
+        <p className="bn-foot__big" aria-hidden="true">Engineering what<br />comes <em>next.</em></p>
         <div className="bn-foot__cols">
           <div>
             <Logo />
-            <p className="bn-foot__lede">Software, apps and Freshworks setup, built in Tamil Nadu since 2020.</p>
+            <p className="bn-foot__lede">Software engineering, digital products and Freshworks consulting for organisations in India, the United Kingdom and Germany. Since 2020.</p>
           </div>
           <div>
-            <h3>Services</h3>
+            <h3>Solutions</h3>
             <ul>
-              <li><a href="/services">All services</a></li>
+              <li><a href="/services">Capabilities</a></li>
               <li><a href="/product">The Doctor Pro</a></li>
               <li><a href="/partnership">Freshworks</a></li>
             </ul>
           </div>
           <div>
-            <h3>Locations</h3>
+            <h3>Markets</h3>
             <ul>
               <li><a href="/uk">United Kingdom</a></li>
               <li><a href="/germany">Germany</a></li>
@@ -55,7 +57,7 @@ export function Closing() {
           <div>
             <h3>Company</h3>
             <ul>
-              <li><a href="/about">About</a></li>
+              <li><a href="/about">About MyEnum</a></li>
               <li><a href="/careers">Careers</a></li>
               <li><a href="/contact">Contact</a></li>
             </ul>

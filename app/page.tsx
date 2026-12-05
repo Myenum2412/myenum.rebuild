@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
 import { Raw, v } from "@/components/site/Raw";
-import { HeroPair, Pair, Block, Steps, Faq } from "@/components/site/Pair";
+import { HeroPair, Pair, Block, Cards, Stats, Statement, Steps, Faq } from "@/components/site/Pair";
 import { ClientTiles } from "@/components/site/ClientLogos";
 import { clinicWindow, projectsWindow, freshworksHub } from "@/lib/fragments";
 
 export const metadata: Metadata = {
-  title: "MyEnum Agency | Software Development Company in India",
-  description: "MyEnum builds custom software, websites, mobile apps and online stores, sets up Freshworks, and runs the marketing that sells them. Building in Tamil Nadu since 2020.",
-  keywords: ["MyEnum Agency", "software development company India", "website development", "mobile app development", "custom software", "Freshworks partner", "The Doctor Pro", "clinic management software"],
+  title: "MyEnum | Software Engineering & Digital Transformation Partner",
+  description: "MyEnum is a software engineering company building enterprise platforms, mobile products and commerce systems, and a registered Freshworks partner. Serving India, the UK and Germany since 2020.",
+  keywords: ["MyEnum", "software engineering company India", "custom software development", "enterprise software", "mobile app development", "Freshworks partner", "The Doctor Pro", "digital transformation"],
 };
 
-/* hero + facts · #build three linked cards · #product The Doctor Pro · #freshworks hub · #clients logos · #faq */
+/* hero + trust · #figures · #capabilities · #product · #freshworks · #approach statement · #delivery · #clients · #faq */
 
 const HOME_FAQ: [string, string][] = [
-  ["How long does a software project take?", "A simple website takes 2 to 4 weeks. Custom software or a mobile app usually takes 2 to 6 months."],
-  ["How do you price development work?", "By project, by the hour or as a dedicated team. The first consultation and the quote are free."],
-  ["Do you host and support what you build?", "Yes. Hosting, backups, security updates and fixes, so it keeps running after launch."],
-  ["Which languages does the team speak?", "English, Tamil and Hindi."],
+  ["What kind of organisations do you work with?", "Growing businesses and established organisations in healthcare, manufacturing, retail, education and professional services, in India, the UK and Germany."],
+  ["How are engagements structured?", "Fixed-scope projects with a written estimate, time-and-materials for evolving products, or a dedicated team that works inside your process. We recommend a model after the first consultation."],
+  ["How long does a typical project take?", "A corporate website takes 2 to 4 weeks. A custom platform or mobile product usually reaches its first release in 2 to 6 months, delivered in short, reviewable sprints."],
+  ["Do you support systems after launch?", "Yes. Every delivery includes a 30-day support warranty, and we offer ongoing hosting, monitoring, security updates and maintenance under a support agreement."],
+  ["Who owns the code and the data?", "You do. Once the project is paid in full, ownership of the delivered work, including source code and designs, transfers to you."],
 ];
 
 const fit = (w: number) => v({ "--fit-max": `${w}px`, "--ax": `max(28px, 50% - ${w / 2}px)`, "--ay": "40px" });
@@ -26,49 +27,68 @@ export default function Home() {
   return (
     <main id="top" className="bn-main">
       <HeroPair
-        kicker="Building software since 2020"
-        h1={<>Software and apps, <span className="bn-acc">built in India.</span></>}
-        lead="Custom software, websites and mobile apps, and the marketing that sells them. One team plans, builds, launches and supports it."
+        kicker="Software engineering partner"
+        h1={<>Technology that moves your business <span className="bn-acc">forward.</span></>}
+        lead="MyEnum designs, engineers and runs custom software, mobile products and customer platforms for organisations that need them to work, at scale and for years."
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
-        secondary={{ label: "See our services", href: "/services" }}
+        secondary={{ label: "Explore capabilities", href: "/services" }}
+        trust={["Registered Freshworks partner", "Clients in India, UK and Germany", "30-day support warranty"]}
         slug="home-hero"
-        alt="MyEnum's project board: websites, apps and campaigns in progress"
+        alt="MyEnum's delivery board: platforms, apps and campaigns in progress"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} data-ui-loop html={projectsWindow()} /></div>}
-        facts={[
-          ["Since 2020", "Software, apps and websites for clients in India, the UK and Germany"],
-          ["3 languages", "We work in English, Tamil and Hindi"],
-          ["Free quote", "The first call and the estimate cost nothing"],
-        ]}
       />
 
-      <Block id="build" label="What we do" title="What we build"
-        lead="Three kinds of work, each run by the same team from the first call to support after launch.">
-        <Steps items={[
-          { title: "Custom software and websites", text: "ERP, CRM and booking systems, and websites with an admin panel you edit yourself.", href: "/services", go: "See the services" },
-          { title: "Apps, stores and search", text: "Flutter apps for Android and iOS, Shopify or WooCommerce stores with UPI, and SEO and Google Ads.", href: "/services#list", go: "See what we build" },
-          { title: "Freshworks setup", text: "Freshdesk, Freshsales and Freshservice set up by a registered partner, with your old data moved across.", href: "/partnership", go: "See the Freshworks work" },
+      <section className="bn-card" id="figures" aria-label="MyEnum in figures">
+        <Stats items={[
+          [<>2020</>, "Engineering software for clients since our founding year"],
+          [<>3<em>+</em></>, "Markets served: India, the United Kingdom and Germany"],
+          [<>6</>, "Freshworks products we implement and support"],
+          [<>30<em>-day</em></>, "Support warranty included with every delivery"],
+        ]} />
+      </section>
+
+      <Block id="capabilities" label="Capabilities" title="End-to-end engineering, from strategy to support"
+        lead="One accountable team takes your initiative from discovery to a production system, then keeps it secure and performing."
+        aside={<a className="bn-btn bn-btn--line" href="/services">All capabilities</a>}>
+        <Cards cols={3} items={[
+          { icon: "layers", title: "Enterprise software", text: "ERP, CRM and workflow platforms shaped around how your organisation actually operates.", points: ["Process automation", "System integration", "Role-based access"], href: "/services", go: "Explore software" },
+          { icon: "phone", title: "Digital products", text: "Web and mobile products for Android and iOS, designed for adoption and engineered for scale.", points: ["Product design", "Flutter and React", "Cloud back ends"], href: "/services#capabilities", go: "Explore products" },
+          { icon: "headset", title: "Customer experience", text: "Freshworks implementation that unifies support, sales and service across every channel.", points: ["Freshdesk and Freshsales", "Data migration", "Custom apps"], href: "/partnership", go: "Explore Freshworks" },
         ]} />
       </Block>
 
-      <Pair n={2} id="product" label="Our own product" title="The Doctor Pro, clinic software"
-        lead="Appointments, patients, prescriptions and reports in one window, built and supported by our team."
-        link={{ label: "See The Doctor Pro", href: "/product" }}
-        slug="home-doctor-pro" alt="The Doctor Pro's list of today's appointments"
+      <Pair n={2} id="product" label="Our product" title="The Doctor Pro: clinic operations, unified"
+        lead="Our own healthcare platform brings appointments, patient records, prescriptions and reporting into a single workspace for the front desk and the doctor."
+        link={{ label: "Discover The Doctor Pro", href: "/product" }}
+        slug="home-doctor-pro" alt="The Doctor Pro's schedule of today's appointments"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={clinicWindow()} /></div>} />
 
-      <Pair n={1} id="freshworks" label="Registered partner" title="Freshworks, set up and supported"
-        lead="We set up Freshdesk, Freshsales and Freshservice, move your old tickets and contacts across, and connect your email, WhatsApp and store."
-        link={{ label: "See the Freshworks work", href: "/partnership" }}
-        alt="Freshworks connected to Gmail, WhatsApp, Instagram, Facebook, Shopify and a website chat"
+      <Pair n={1} id="freshworks" label="Freshworks partner" title="One customer view across every channel"
+        lead="As a registered Freshworks partner, we implement Freshdesk, Freshsales and Freshservice, migrate your history without downtime and connect email, WhatsApp and commerce."
+        link={{ label: "See our Freshworks practice", href: "/partnership" }}
+        alt="Freshworks connected to Gmail, WhatsApp, Instagram, Facebook, Shopify and website chat"
         media={<div className="dg" data-diagram={freshworksHub} />} />
 
-      <Block id="clients" dark label="Clients" title="Teams we have built for"
-        lead="Clinics, factories, event studios, schools and shops across Tamil Nadu and beyond.">
+      <Statement id="approach" label="Our approach" by="The MyEnum engineering team">
+        We measure success by what your system does <em>after launch</em>: the hours it saves, the customers it serves and the decisions it makes easier.
+      </Statement>
+
+      <Block id="delivery" label="Delivery model" title="A delivery process built for certainty"
+        lead="Clear scope, visible progress and a production-ready result at every stage.">
+        <Steps items={[
+          { title: "Discover and define", text: "Workshops with your stakeholders produce a scoped roadmap, architecture and a written estimate." },
+          { title: "Engineer and validate", text: "Two-week sprints, automated testing and a working release you review at the end of each one." },
+          { title: "Launch and operate", text: "Managed deployment, monitoring, security updates and continuous improvement after go-live." },
+        ]} />
+      </Block>
+
+      <Block id="clients" dark label="Clients" title="Trusted by growing organisations"
+        lead="Healthcare providers, manufacturers, retailers, schools and service firms rely on systems we have built.">
         <ClientTiles />
       </Block>
 
-      <Block id="faq" title="Questions" lead="Quick answers before your first call."
-        aside={<a className="bn-btn bn-btn--ink" href="/contact">Ask us something else</a>}>
+      <Block id="faq" title="Frequently asked questions" lead="What leadership teams ask before engaging us."
+        aside={<a className="bn-btn bn-btn--ink" href="/contact">Ask our team</a>}>
         <Faq items={HOME_FAQ} />
       </Block>
     </main>

@@ -23,11 +23,11 @@ export function RegionPage({ r, slug }: { r: Region; slug?: string }) {
   return (
     <main id="top" className="bn-main">
       <HeroPair
-        kicker={`Serving ${r.name}`}
+        kicker={`MyEnum in ${r.name}`}
         h1={r.h1}
         lead={r.lead}
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
-        secondary={{ label: "What we build there", href: "#work" }}
+        secondary={{ label: "Sectors we serve", href: "#work" }}
         slug={slug}
         alt={`MyEnum's work across ${r.name}: ${r.cities.map((c) => c[0]).join(", ")}`}
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={v({ "--fit-max": "560px", "--ax": "max(28px, 50% - 280px)", "--ay": "40px" })} html={appWindow({
@@ -38,7 +38,7 @@ export function RegionPage({ r, slug }: { r: Region; slug?: string }) {
         })} /></div>}
       />
 
-      <Pair n={1} id="work" title={r.focusH2} label="What we build"
+      <Pair n={1} id="work" title={r.focusH2} label="Sectors"
         alt={`${r.hub} serving ${r.cities.map((c) => c[0]).join(", ")}`}
         media={<div className="dg" data-diagram={regionRing(r.hub, r.cities.map((c) => c[0]))} />}>
         <List items={r.work.map(([name, text]) => ({ name, text }))} />

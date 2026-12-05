@@ -1,34 +1,25 @@
 import type { Metadata } from "next";
 import { getMergedKeywords } from "@/src/seo/defaultKeywords";
 import { Raw, v } from "@/components/site/Raw";
-import { HeroPair, Pair, Block, Steps, List, Faq } from "@/components/site/Pair";
+import { HeroPair, Pair, Block, Cards, Steps, Statement, Faq } from "@/components/site/Pair";
 import { MAIN_ACTION, MAIN_HREF } from "@/components/site/Arrow";
 import { terminalRun } from "@/lib/fragments";
 
 export const metadata: Metadata = {
-  title: "Services | MyEnum Agency - Software Development, Web & Digital Marketing Services",
-  description: "Explore MyEnum Agency's comprehensive services: custom software development, web development, mobile apps, SaaS products, and digital marketing solutions for businesses worldwide.",
+  title: "Capabilities | MyEnum - Enterprise Software, Digital Products & Growth Engineering",
+  description: "MyEnum's capabilities: enterprise software, web platforms, mobile products, digital commerce, cloud engineering and performance marketing, delivered by one accountable team.",
   keywords: getMergedKeywords("/services"),
 };
 
-const SERVICES: [string, string][] = [
-  ["Websites", "Next.js and React sites, with SEO from day one."],
-  ["Mobile apps", "Flutter and React Native apps for Android and iOS."],
-  ["Online stores", "Shopify, WooCommerce or custom, with Razorpay, Stripe or PayPal."],
-  ["SaaS and custom software", "Multi-tenant platforms with subscription billing."],
-  ["ERP and CRM", "Inventory, HR and finance, shaped to your process."],
-  ["Digital marketing", "SEO, Google Ads and social media management, reported weekly."],
-];
-
 const lanes = JSON.stringify({
   layout: "lanes",
-  alt: "Your brief goes to one MyEnum team, which runs design, development and marketing side by side.",
-  input: { label: "Your brief", icon: "ui:file-text", sub: "First call" },
+  alt: "Your initiative goes to one MyEnum team, which runs design, engineering and growth in parallel.",
+  input: { label: "Your initiative", icon: "ui:file-text", sub: "Discovery" },
   core: { label: "MyEnum team" },
   lanes: [
-    { label: "Screens designed", icon: "figma", done: true, sub: "Figma" },
-    { label: "App built", icon: "nextjs", done: true, sub: "Next.js, Flutter" },
-    { label: "Launch campaign", icon: "google-ads", done: true, sub: "SEO, Google Ads" },
+    { label: "Experience design", icon: "figma", done: true, sub: "Figma" },
+    { label: "Engineering", icon: "nextjs", done: true, sub: "Next.js, Flutter" },
+    { label: "Growth", icon: "google-ads", done: true, sub: "SEO, Google Ads" },
   ],
 });
 
@@ -39,15 +30,15 @@ const STACK: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["Will my website work on phones?", "Yes. Every site we build adapts to phones, tablets and desktops, and we test it on each."],
-  ["How fast will my website load?", "Most of our sites load in under 2 seconds. We compress images, trim code and host on fast servers."],
-  ["Can you build a store that takes payments?", "Yes. We connect Stripe, PayPal or Razorpay, and you manage products and orders from an admin panel."],
-  ["Is the design made for us?", "Yes. Every design starts from your brand and your customers, never from a template."],
-  ["Do you handle hosting and maintenance?", "Yes. Hosting, backups, security updates and fixes, so the site keeps running after launch."],
-  ["How secure will it be?", "We set up SSL, secure payment processing and regular security updates from the first release."],
+  ["Which engagement model is right for us?", "Fixed scope suits a well-defined project; time-and-materials suits a product that will evolve; a dedicated team suits long-running roadmaps. We advise on the best fit after discovery."],
+  ["How do you ensure quality?", "Code review on every change, automated tests in the delivery pipeline and a working release for you to review at the end of each sprint."],
+  ["Can you integrate with our existing systems?", "Yes. We connect new platforms to ERPs, payment gateways, CRMs and messaging through their APIs, and migrate data from legacy systems."],
+  ["How do you approach security?", "Encrypted connections, role-based access, secure payment processing and regular security updates from the first release onwards."],
+  ["Will our platform perform on every device?", "Every interface we ship is responsive and tested on phones, tablets and desktops, with performance budgets for fast loading."],
+  ["What happens after launch?", "Every delivery includes a 30-day support warranty. Ongoing hosting, monitoring and enhancements are available under a support agreement."],
 ];
 
-/* hero · #list services beside the delivery lanes · #process three steps · #stack tools · #questions FAQ */
+/* hero · #capabilities six cards · #model one team, three lanes · #engagement models · #process · #stack · #faq */
 
 const fit = (w: number) => v({ "--fit-max": `${w}px`, "--ax": `max(28px, 50% - ${w / 2}px)`, "--ay": "40px" });
 
@@ -55,31 +46,51 @@ export default function ServicesPage() {
   return (
     <main id="top" className="bn-main">
       <HeroPair
-        kicker="Services"
-        h1="Software development in India"
-        lead="We plan, design, build and launch, then host and support what we built. A website takes 2 to 4 weeks; custom software 2 to 6 months."
+        kicker="Capabilities"
+        h1="Engineering capability for every stage of growth"
+        lead="From the first architecture decision to the system that runs your operations every day, MyEnum brings strategy, design, engineering and growth under one accountable team."
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
-        secondary={{ label: "How we work", href: "#process" }}
-        slug="services-hero" alt="A release's tests passing in a terminal"
+        secondary={{ label: "Our delivery process", href: "#process" }}
+        trust={["Websites live in 2 to 4 weeks", "Platforms in 2 to 6 months"]}
+        slug="services-hero" alt="A release's automated tests passing in a terminal"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(480)} data-ui-loop html={terminalRun()} /></div>}
       />
 
-      <Pair n={1} id="list" label="What we build" title="Six things we build" alt="Your brief goes to one MyEnum team, which runs design, development and marketing side by side"
-        media={<div className="dg" data-diagram={lanes} />}>
-        <List items={SERVICES.map(([name, text]) => ({ name, text }))} />
-      </Pair>
-
-      <Block id="process" dark label="How we work" title="How a project runs, in 3 steps"
-        lead="The people who build your app also run its launch, so nothing is lost between two agencies.">
-        <Steps items={[
-          { title: "Plan the scope with you", text: "We study your goals and buyers, then write a roadmap with dates and a fixed quote." },
-          { title: "Build and test each release", text: "Clean, tested code, shown to you after every sprint so you can click through it." },
-          { title: "Launch and keep it running", text: "We deploy, then host, back up and update it, and fix what comes up." },
+      <Block id="capabilities" label="What we deliver" title="Six capabilities, one standard of engineering">
+        <Cards cols={3} items={[
+          { icon: "layers", title: "Enterprise software", text: "ERP, CRM, inventory, HR and finance systems built around your processes rather than forcing new ones.", points: ["Workflow automation", "Reporting and dashboards"] },
+          { icon: "code", title: "Web platforms", text: "High-performance corporate sites, portals and web applications on Next.js and React, search-ready from day one.", points: ["Content management", "Core Web Vitals"] },
+          { icon: "phone", title: "Mobile products", text: "Native-quality Android and iOS apps in Flutter and React Native, published and maintained in both stores.", points: ["Offline-ready", "Push and payments"] },
+          { icon: "cart", title: "Digital commerce", text: "Shopify, WooCommerce and custom storefronts with Razorpay, Stripe and PayPal, plus order and inventory sync.", points: ["Checkout optimisation", "Marketplace integration"] },
+          { icon: "cloud", title: "SaaS and cloud", text: "Multi-tenant platforms with subscription billing, deployed on AWS with containers and automated pipelines.", points: ["Scalable architecture", "CI/CD and monitoring"] },
+          { icon: "chart", title: "Growth and marketing", text: "SEO, Google Ads and social programmes measured against revenue, with transparent weekly reporting.", points: ["Search performance", "Campaign analytics"] },
         ]} />
       </Block>
 
-      <Block id="stack" label="Tools" title="The tools we build with"
-        lead="Twelve tools cover almost every project, from the first Figma screen to the server it runs on.">
+      <Pair n={2} id="model" label="One accountable team" title="Design, engineering and growth, in parallel"
+        lead="Your initiative is run by a single team, so decisions made in design carry through to code and into launch. No hand-offs between agencies, no lost context."
+        alt="Your initiative goes to one MyEnum team, which runs design, engineering and growth in parallel"
+        media={<div className="dg" data-diagram={lanes} />} />
+
+      <Block id="engagement" label="Engagement models" title="Flexible models, one commitment to outcomes">
+        <Cards cols={3} items={[
+          { icon: "target", title: "Fixed scope", text: "A defined deliverable, timeline and price, agreed in writing before work begins. Ideal for well-specified projects." },
+          { icon: "clock", title: "Time and materials", text: "Flexible capacity for products that evolve with your market, billed transparently against delivered work." },
+          { icon: "users", title: "Dedicated team", text: "Engineers who join your stand-ups, repositories and boards, extending your team for long-term roadmaps." },
+        ]} />
+      </Block>
+
+      <Block id="process" dark label="Delivery process" title="How every engagement runs"
+        lead="A disciplined process gives you visibility at every step and a production-ready result at the end.">
+        <Steps items={[
+          { title: "Discovery and architecture", text: "Stakeholder workshops, user research and a technical architecture, closed with a scoped roadmap and estimate." },
+          { title: "Iterative delivery", text: "Two-week sprints with code review, automated testing and a working release for you to review." },
+          { title: "Launch and run", text: "Managed go-live, monitoring, security updates and a roadmap for continuous improvement." },
+        ]} />
+      </Block>
+
+      <Block id="stack" label="Technology" title="A modern, proven technology stack"
+        lead="We choose mature, well-supported technologies, so your platform is easy to hire for and maintain for years.">
         <ul className="bn-tools bn-tools--6">
           {STACK.map(([id, n]) => (
             <li key={id}><img data-icon={id} src={`/assets/icons/${id}.svg`} alt="" width={32} height={32} /><span>{n}</span></li>
@@ -87,7 +98,11 @@ export default function ServicesPage() {
         </ul>
       </Block>
 
-      <Block id="questions" dark title="Questions" lead="What clients ask before a website or app project.">
+      <Statement id="principle" label="Engineering principle">
+        Software should be <em>simple to operate</em>, easy to extend and built to outlast the project that created it.
+      </Statement>
+
+      <Block id="faq" title="Frequently asked questions" lead="Answers on engagement, quality and support.">
         <Faq items={FAQ} />
       </Block>
     </main>
