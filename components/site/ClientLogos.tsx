@@ -15,7 +15,7 @@ const CLIENTS: [string, string][] = [
 export function ClientTiles({ count = CLIENTS.length }: { count?: number }) {
   return (
     <ul className="bn-logos">
-      {CLIENTS.slice(0, count).map(([f, n]) => <li key={f}><img src={`/trusted-clients-web/${f}.webp`} alt={n} loading="lazy" /></li>)}
+      {CLIENTS.slice(0, count).map(([f, n]) => <li key={f}><img src={`/trusted-clients-web/${f}.webp`} alt={n} loading="lazy" decoding="async" /></li>)}
     </ul>
   );
 }

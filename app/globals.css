@@ -1,3 +1,0 @@
-/* The site's look comes from the tasteskill kit in public/assets (system.css and friends, linked in
-   app/layout.tsx) and the page CSS in app/site.css. Tailwind and the shadcn tokens that used to live
-   here are gone: their :root names (--muted, --card, --accent, --border) collided with the kit's. */

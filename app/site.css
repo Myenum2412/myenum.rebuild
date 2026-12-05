@@ -6,6 +6,20 @@
    this file owns the page shell. Every class here starts with bn- so nothing collides.
    ===================================================================================== */
 
+/* the kit's tokens, set to the MyEnum palette; html:root outranks the kit's own :root */
+html:root {
+  --p-bg: #0a1416; --p-surface: #132224; --p-ink: #f4f2e9; --p-muted: #9db3b2;
+  --p-accent: #38dcc6; --p-accent-ink: #0c1a1c; --p-action: #38dcc6; --p-action-ink: #0c1a1c;
+  --p-inv-bg: #f4f2e9; --p-inv-surface: #e2ebe6; --p-inv-ink: #0c1a1c; --p-inv-muted: #4a5e61;
+  --p-inv-accent: #1f6f7c; --p-inv-accent-ink: #f4f2e9; --p-inv-action: #0c1a1c; --p-inv-action-ink: #f4f2e9;
+  --font-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-text: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+
 :root {
   --bn-page: #0a1416;
   --bn-dark: #132224;
@@ -24,7 +38,7 @@
   --bn-r: 30px;
   --bn-r-sm: 18px;
   --bn-gap: 20px;
-  --bn-font: "Manrope", system-ui, sans-serif;
+  --bn-font: var(--font-manrope), "Manrope", system-ui, sans-serif;
 }
 
 html, body { background: var(--bn-page); }
@@ -446,3 +460,18 @@ a.bn-cardx:hover .bn-cardx__go::after { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) {
   a.bn-cardx { transition: none; } a.bn-cardx:hover { transform: none; }
 }
+
+/* initials in the app mock-ups: full-contrast ink on their tinted disc */
+.bn-root .ui-avatar { color: var(--u-ink); }
+.bn-root .ui-win__row.is-sel .ui-win__age { color: var(--u-ink); }
+
+/* a white note card inside a dark tile keeps dark text */
+.bn-root .bn-note .bn-list > li > p,
+.bn-root .bn-note .bn-list__name small { color: var(--bn-ink-muted); }
+.bn-root .bn-note .bn-list > li { border-bottom-color: var(--bn-cream-2); }
+
+/* headings never break a word with a hyphen */
+.bn-root :is(h1, h2, h3, blockquote) { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+/* the footer sign-off keeps its space (".bn-root p" resets margins) */
+.bn-root .bn-foot__big { margin: 8px 0 48px; }
+@media (max-width: 760px) { .bn-root .bn-foot__big { margin-bottom: 32px; } }

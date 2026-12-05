@@ -2,7 +2,7 @@
 export function Logo() {
   return (
     <a className="bn-logo" href="/">
-      <img src="/iconc.webp" alt="" width={34} height={34} />
+      <img src="/logo-96.webp" alt="" width={34} height={34} />
       MyEnum
     </a>
   );

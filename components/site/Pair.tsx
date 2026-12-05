@@ -29,7 +29,8 @@ export function Visual({ slug, alt, children, live, flow }: {
   const cls = flow ? "bn-visual bn-visual--flow" : "bn-visual";
   // live: the visual holds real links or a form, so it is not one picture to a screen reader
   if (live) return <div className={cls}>{children}</div>;
-  return <div className={cls} data-visual role="img" aria-label={alt}>{children}</div>;
+  // a labelled group, not role="img": animated visuals hold a pause button keyboard users must reach
+  return <div className={cls} data-visual role="group" aria-label={alt}>{children}</div>;
 }
 
 export function Pair({ n, id, title, lead, slug, alt, media, children, link, live, flow, label }: {
@@ -233,7 +234,7 @@ export function Statement({ id, label, dark = true, children, by }: { id: string
     <section className={`bn-card bn-statement${dark ? " is-dark" : ""}`} id={id} aria-label={label ?? "Our view"}>
       {label && <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />{label}</span>}
       <blockquote>{children}</blockquote>
-      {by && <footer><img src="/iconc.webp" alt="" />{by}</footer>}
+      {by && <footer><img src="/logo-96.webp" alt="" width={44} height={44} loading="lazy" />{by}</footer>}
     </section>
   );
 }

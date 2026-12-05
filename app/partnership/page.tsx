@@ -19,7 +19,7 @@ export default function PartnershipPage() {
     <main id="top" className="bn-main">
       <HeroPair
         kicker="Registered Freshworks partner"
-        h1="Customer and service operations, unified on Freshworks"
+        h1="Customer operations, unified on Freshworks"
         lead="MyEnum implements the Freshworks suite end to end: solution design, configuration, zero-downtime migration, custom integrations and the enablement that makes your teams adopt it."
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
         secondary={{ label: "Explore the suite", href: "#suite" }}

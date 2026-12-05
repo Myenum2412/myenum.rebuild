@@ -1062,7 +1062,7 @@ class Diagram {
     this.cls = { hit: new Set(), done: new Set() };
     el.classList.add('dg');
     el.dataset.layout = this.model.layout;
-    if (!el.hasAttribute('role')) el.setAttribute('role', 'img');
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'group'); // a group, not an img: it holds the pause control
     if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', this.spec.alt || this.altText());
     this.cycles = +(el.closest('[data-ui-cycles]')?.dataset.uiCycles || this.spec.cycles || 0);
     this.tick = this.tick.bind(this);
