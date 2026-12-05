@@ -35,12 +35,12 @@ export function deliveryDashboard() {
   ];
   return `<div class="dx" role="presentation">
   ${head("Programme overview", "Digital transformation · Q4")}
-  ${kpis([["Releases on schedule", "96<small>%</small>", "Last 12 sprints"], ["Platform uptime", "99.9<small>%</small>", "Rolling 90 days"], ["Open defects", "7", "None critical"]])}
+  ${kpis([["Workstreams", "4", "Running in parallel"], ["Current sprint", "7<small>/12</small>", "Two-week cadence"], ["Next release", "W9", "Staging first"]])}
   <div class="dx__sec"><span class="dx__label">Workstreams</span><span class="dx__meta">Progress to milestone</span></div>
   <ul class="dx-streams">
 ${streams.map(([n, s, p, t], i) => `    <li class="dx-stream"><div class="dx-stream__txt"><b>${esc(n)}</b><span>${esc(s)}</span></div><div class="dx-bar"><i style="--p:${p / 100};--i:${i}"></i></div><span class="dx-stream__pc">${p}%</span>${pill(t)}</li>`).join("\n")}
   </ul>
-  <div class="dx__sec"><span class="dx__label">Deployments per week</span><span class="dx__meta">Automated, zero downtime</span></div>
+  <div class="dx__sec"><span class="dx__label">Deployments per week</span><span class="dx__meta">Automated pipeline</span></div>
   ${bars([4, 6, 5, 7, 6, 9, 8, 11, 9, 12, 10, 14], ["Sep", "Oct", "This week"])}
 </div>`;
 }
@@ -79,7 +79,7 @@ export function clinicDashboard() {
   const qLabel: Record<Tone, string> = { build: "With doctor", plan: "Waiting", live: "Completed", risk: "Delayed" };
   return `<div class="dx" role="presentation">
   ${head("The Doctor Pro", "Today at the clinic")}
-  ${kpis([["Appointments", "31", "Two doctors on shift"], ["Average wait", "12<small>min</small>", "Down from 21"], ["Prescriptions", "17", "Sent digitally"]])}
+  ${kpis([["Appointments", "24", "Across two doctors"], ["Checked in", "3", "In the waiting room"], ["Prescriptions", "11", "Sent digitally"]])}
   <div class="dx__sec"><span class="dx__label">Bookings by hour</span><span class="dx__meta">Online and front desk</span></div>
   ${bars([3, 5, 6, 4, 2, 1, 3, 5, 4, 2], ["09:00", "13:00", "18:00"])}
   <div class="dx__sec"><span class="dx__label">Queue</span><span class="dx__meta">Updated as patients arrive</span></div>
@@ -91,15 +91,15 @@ ${queue.map(([a, b, c, t]) => `    <li class="dx-row"><span class="dx-row__tag">
 
 /* Freshworks: the service performance a client sees after rollout */
 export function serviceDashboard() {
-  const channels: [string, number][] = [["Email", 38], ["WhatsApp", 27], ["Web chat", 21], ["Social", 14]];
+  const channels: [string, number][] = [["Email", 30], ["WhatsApp", 25], ["Web chat", 25], ["Social", 20]];
   return `<div class="dx" role="presentation">
-  ${head("Freshdesk · Service performance", "Support operations · last 30 days")}
-  ${kpis([["First response", "18<small>min</small>", "Target 30 min"], ["Resolved within SLA", "94<small>%</small>", "Up 11 points"], ["Customer satisfaction", "4.7<small>/5</small>", "1,240 ratings"]])}
+  ${head("Freshdesk · Service overview", "Support operations · this month")}
+  ${kpis([["Open tickets", "42", "Across all channels"], ["Assigned", "35", "To four teams"], ["Awaiting reply", "7", "From the customer"]])}
   <div class="dx__sec"><span class="dx__label">Tickets by channel</span><span class="dx__meta">One unified queue</span></div>
   <div class="dx-split">${channels.map(([, p], i) => `<i class="dx-split__seg dx-split__seg--${i}" style="--p:${p}"></i>`).join("")}</div>
   <ul class="dx-keys">${channels.map(([n, p], i) => `<li><i class="dx-split__seg--${i}"></i>${esc(n)}<b>${p}%</b></li>`).join("")}</ul>
-  <div class="dx__sec"><span class="dx__label">Tickets resolved per week</span><span class="dx__meta">After automation rules</span></div>
-  ${bars([210, 236, 228, 264, 281, 274, 302, 318], ["Week 1", "Week 4", "Week 8"])}
+  <div class="dx__sec"><span class="dx__label">Tickets handled per week</span><span class="dx__meta">All channels</span></div>
+  ${bars([240, 255, 248, 262, 251, 258, 246, 260], ["Week 1", "Week 4", "Week 8"])}
 </div>`;
 }
 

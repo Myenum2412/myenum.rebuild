@@ -51,7 +51,7 @@ export default function Page() {
         lead="The Doctor Pro unifies appointments, patient records, prescriptions and reporting in one secure workspace, so the front desk and the doctor run the day from the same screen."
         primary={DEMO}
         secondary={{ label: "Explore the platform", href: "#platform" }}
-        slug="product-hero" alt="The Doctor Pro's day at a glance: appointments, waiting time, bookings by hour and the patient queue"
+        slug="product-hero" alt="The Doctor Pro's day at a glance: appointments, check-ins, bookings by hour and the patient queue"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={clinicDashboard()} /></div>}
         facts={[
           ["One workspace", "Front desk and doctor share one live schedule"],

@@ -35,7 +35,7 @@ export default function Home() {
         secondary={{ label: "Explore capabilities", href: "/services" }}
         trust={["Registered Freshworks partner", "Clients in India, UK and Germany", "30-day support warranty"]}
         slug="home-hero"
-        alt="A programme overview: releases on schedule, uptime, workstream progress and weekly deployments"
+        alt="A programme overview: workstreams, the current sprint, workstream progress and weekly deployments"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={deliveryDashboard()} /></div>}
       />
 
@@ -61,7 +61,7 @@ export default function Home() {
       <Pair n={2} id="product" label="Our product" title="The Doctor Pro: clinic operations, unified"
         lead="Our own healthcare platform brings appointments, patient records, prescriptions and reporting into a single workspace for the front desk and the doctor."
         link={{ label: "Discover The Doctor Pro", href: "/product" }}
-        slug="home-doctor-pro" alt="The Doctor Pro's day at a glance: appointments, waiting time, bookings by hour and the patient queue"
+        slug="home-doctor-pro" alt="The Doctor Pro's day at a glance: appointments, check-ins, bookings by hour and the patient queue"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={clinicDashboard()} /></div>} />
 
       <Pair n={1} id="freshworks" label="Freshworks partner" title="One customer view across every channel"

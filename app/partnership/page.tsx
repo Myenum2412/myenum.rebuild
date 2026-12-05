@@ -25,7 +25,7 @@ export default function PartnershipPage() {
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
         secondary={{ label: "Explore the suite", href: "#suite" }}
         trust={["Implementation and migration", "Custom Marketplace apps", "Training and managed support"]}
-        slug="partnership-hero" alt="Freshdesk service performance: first response time, resolution within SLA, satisfaction and tickets by channel"
+        slug="partnership-hero" alt="A Freshdesk service overview: open, assigned and awaiting tickets, tickets by channel and per week"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(580)} html={serviceDashboard()} /></div>}
       />
 
