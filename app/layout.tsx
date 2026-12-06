@@ -13,6 +13,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SiteNav } from "@/components/site/SiteNav";
 import { Closing } from "@/components/site/Closing";
 import { KitScripts } from "@/components/site/KitScripts";
+import { GsapReveal } from "@/components/site/GsapReveal";
 
 /* Look: a teal-black page (#0a1416) of rounded bento tiles, teal charcoal and cream, the logo's aqua
    teal accent (#38dcc6), Manrope headings, pill buttons. Tokens live at the top of app/site.css. */
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
         <KitScripts />
+        <GsapReveal />
         <Analytics mode="production" />
       </body>
     </html>
