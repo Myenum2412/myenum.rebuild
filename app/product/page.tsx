@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, breadcrumbJsonLd } from "@/lib/seo";
 import { HeroPair, Pair, Block, Cards, Statement, Faq } from "@/components/site/Pair";
 import { Raw, v } from "@/components/site/Raw";
 import { clinicDashboard, whatsappBooking, clinicInvoice } from "@/lib/dashboards";
@@ -67,6 +67,10 @@ export default function Page() {
   return (
     <main id="top" className="bn-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SOFTWARE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd([
+        { name: "Home", href: "/" },
+        { name: "MyClinic", href: "/product" },
+      ]) }} />
       <HeroPair
         kicker="MyClinic · by MyEnum"
         h1="Run your whole clinic on one platform"
@@ -81,6 +85,7 @@ export default function Page() {
           ["Browser and Android", "Works on PCs, laptops, tablets and phones"],
           ["Your own Clinic ID", "Each clinic's patient data kept separate"],
         ]}
+        reveal={false}
       />
 
       <Block id="platform" label="Platform" title="Everything your clinic runs on, in one place"

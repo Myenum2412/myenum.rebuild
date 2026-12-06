@@ -1,6 +1,6 @@
 # MyEnum
 
-> MyEnum is a software engineering company founded in 2020 in Tamil Nadu, India. It builds enterprise software, web platforms and mobile products, is a registered Freshworks partner, and makes MyClinic, clinic and dental clinic management software. It serves clients in India, the United Kingdom and Germany.
+> MyEnum is a software engineering company founded in 2020 in Tamil Nadu, India. It builds enterprise software, web platforms and mobile products, is a registered Freshworks partner, and makes MyClinic, clinic and dental clinic management software. It serves clients in India and Germany.
 
 ## Company
 
@@ -8,7 +8,7 @@
 - [About](https://myenum.in/about): history, team and clients
 - [Capabilities](https://myenum.in/services): enterprise software, web platforms, mobile products, commerce, cloud and performance marketing
 - [Freshworks partnership](https://myenum.in/partnership): Freshdesk, Freshsales and Freshservice implementation, migration and custom apps
-- [United Kingdom](https://myenum.in/uk) and [Germany](https://myenum.in/germany): work for clients in those countries
+- [Germany](https://myenum.in/germany): software engineering for clients in Germany
 - [Careers](https://myenum.in/careers)
 - [Contact](https://myenum.in/contact): sales and consultations, developer@myenum.in, +91 90423 76479
 
@@ -22,3 +22,11 @@ MyClinic is MyEnum's clinic management software for doctors, dental clinics, spe
 - [MyClinic pricing](https://myclinic.myenum.in/pricing)
 - [MyClinic guides for clinic owners](https://myclinic.myenum.in/blog)
 - [MyClinic llms.txt](https://myclinic.myenum.in/llms.txt): full page list for the product site
+
+## Blog
+
+- [Custom Software Development in India](https://myenum.in/blog/custom-software-development-india): complete business guide to custom software development in India
+- [Clinic Management Software in India](https://myenum.in/blog/clinic-management-software-india): guide for doctors and clinics
+- [Best Clinic Management Software in India](https://myenum.in/blog/best-clinic-management-software-india): comparison of leading options
+- [Dental Clinic Management Software](https://myenum.in/blog/dental-clinic-management-software): complete guide for dental practices
+- [Best Dental Software in India](https://myenum.in/blog/best-dental-software-india): comparison and buying guide

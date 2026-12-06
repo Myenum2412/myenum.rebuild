@@ -18,8 +18,8 @@ const contactSchema = z.object({
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 
-/* The site's enquiry form (the tasteskill kit's form recipe) posts FormData with six fields:
-   name, email, phone, location, service, message. JSON posts keep working as before. */
+/* The site's enquiry form posts FormData with six fields:
+   name, email, phone, location, service, message. JSON posts keep working. */
 function fromForm(f: FormData) {
   const str = (k: string) => String(f.get(k) ?? '').trim();
   const phoneRaw = str('phone').replace(/[^\d+\s]/g, '');
@@ -57,59 +57,52 @@ export async function POST(request: NextRequest) {
     const location = [d.city, d.state, d.country].filter(Boolean).join(', ');
     const fullPhone = `${d.phoneCountryCode} ${d.phone}`;
 
-    const html = `
-<!DOCTYPE html>
+    const html = `<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-<body style="font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#1a1a1a;max-width:650px;margin:0 auto;padding:20px;background-color:#f4f7f6;">
+<body style="font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#1a1a1a;max-width:640px;margin:0 auto;padding:20px;background-color:#f5f5f4;">
 
-  <!-- Header -->
-  <div style="background:linear-gradient(135deg,#10b981 0%,#064e3b 100%);padding:35px 25px;border-radius:16px 16px 0 0;text-align:center;">
-    <h1 style="color:white;margin:0;font-size:26px;letter-spacing:1px;">📩 New Contact Lead</h1>
-    <p style="color:rgba(255,255,255,0.85);margin-top:8px;font-size:13px;">Received via MyEnum Contact Form • ${new Date().toLocaleString('en-IN', { dateStyle: 'full', timeStyle: 'short' })}</p>
+  <div style="background-color:#115e59;padding:26px 24px;border-radius:10px 10px 0 0;">
+    <h1 style="color:#fff;margin:0;font-size:18px;font-weight:600;">New contact lead</h1>
+    <p style="color:rgba(255,255,255,0.75);margin-top:5px;font-size:13px;">MyEnum contact form &middot; ${new Date().toLocaleString('en-IN', { dateStyle: 'full', timeStyle: 'short' })}</p>
   </div>
 
-  <div style="background-color:white;padding:30px 35px;border-radius:0 0 16px 16px;border:1px solid #e2e8f0;border-top:none;">
+  <div style="background-color:#fff;padding:26px 30px;border-radius:0 0 10px 10px;border:1px solid #e7e5e4;border-top:none;">
 
-    <!-- Client Info -->
-    <div style="margin-bottom:28px;">
-      <h2 style="color:#10b981;font-size:16px;margin:0 0 12px;border-bottom:2px solid #10b981;padding-bottom:8px;text-transform:uppercase;letter-spacing:1px;">👤 Client Information</h2>
+    <div style="margin-bottom:22px;">
+      <h2 style="color:#115e59;font-size:14px;margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid #e7e5e4;font-weight:600;">Client information</h2>
       <table style="width:100%;border-collapse:collapse;font-size:14px;">
-        <tr><td style="padding:6px 0;color:#64748b;width:130px;font-weight:600;">Name:</td><td style="padding:6px 0;color:#1e293b;font-weight:700;font-size:15px;">${escapeHtml(d.name)}</td></tr>
-        <tr style="background:#f8fafc;"><td style="padding:6px 0;color:#64748b;font-weight:600;">Email:</td><td style="padding:6px 0;"><a href="mailto:${d.email}" style="color:#10b981;text-decoration:none;font-weight:600;">${escapeHtml(d.email)}</a></td></tr>
-        <tr><td style="padding:6px 0;color:#64748b;font-weight:600;">Phone:</td><td style="padding:6px 0;"><a href="tel:${fullPhone.replace(/\s/g, '')}" style="color:#10b981;text-decoration:none;font-weight:600;">${escapeHtml(fullPhone)}</a></td></tr>
-        <tr style="background:#f8fafc;"><td style="padding:6px 0;color:#64748b;font-weight:600;">Location:</td><td style="padding:6px 0;color:#1e293b;">${escapeHtml(location)}</td></tr>
+        <tr><td style="padding:5px 0;color:#78716c;width:120px;font-weight:500;">Name:</td><td style="padding:5px 0;color:#1c1917;font-weight:600;">${escapeHtml(d.name)}</td></tr>
+        <tr style="background:#fafaf9;"><td style="padding:5px 0;color:#78716c;font-weight:500;">Email:</td><td style="padding:5px 0;"><a href="mailto:${d.email}" style="color:#115e59;text-decoration:none;font-weight:500;">${escapeHtml(d.email)}</a></td></tr>
+        <tr><td style="padding:5px 0;color:#78716c;font-weight:500;">Phone:</td><td style="padding:5px 0;"><a href="tel:${fullPhone.replace(/\s/g, '')}" style="color:#115e59;text-decoration:none;font-weight:500;">${escapeHtml(fullPhone)}</a></td></tr>
+        <tr style="background:#fafaf9;"><td style="padding:5px 0;color:#78716c;font-weight:500;">Location:</td><td style="padding:5px 0;color:#1c1917;">${escapeHtml(location)}</td></tr>
       </table>
     </div>
 
-    <!-- Service Details -->
-    <div style="margin-bottom:28px;">
-      <h2 style="color:#10b981;font-size:16px;margin:0 0 12px;border-bottom:2px solid #10b981;padding-bottom:8px;text-transform:uppercase;letter-spacing:1px;">🛠 Service Details</h2>
+    <div style="margin-bottom:22px;">
+      <h2 style="color:#115e59;font-size:14px;margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid #e7e5e4;font-weight:600;">Service details</h2>
       <table style="width:100%;border-collapse:collapse;font-size:14px;">
-        <tr><td style="padding:6px 0;color:#64748b;width:130px;font-weight:600;">Service:</td><td style="padding:6px 0;color:#1e293b;font-weight:700;">${escapeHtml(d.service)}</td></tr>
-        ${d.dateRange ? `<tr style="background:#f8fafc;"><td style="padding:6px 0;color:#64748b;font-weight:600;">Preferred Date:</td><td style="padding:6px 0;color:#1e293b;">${escapeHtml(d.dateRange)}</td></tr>` : ''}
-        <tr style="${d.dateRange ? '' : 'background:#f8fafc;'}"><td style="padding:6px 0;color:#64748b;font-weight:600;">Submitted:</td><td style="padding:6px 0;color:#1e293b;">${new Date().toLocaleString('en-IN')}</td></tr>
+        <tr><td style="padding:5px 0;color:#78716c;width:120px;font-weight:500;">Service:</td><td style="padding:5px 0;color:#1c1917;font-weight:600;">${escapeHtml(d.service)}</td></tr>
+        ${d.dateRange ? `<tr style="background:#fafaf9;"><td style="padding:5px 0;color:#78716c;font-weight:500;">Preferred date:</td><td style="padding:5px 0;color:#1c1917;">${escapeHtml(d.dateRange)}</td></tr>` : ''}
+        <tr style="${d.dateRange ? '' : 'background:#fafaf9;'}"><td style="padding:5px 0;color:#78716c;font-weight:500;">Submitted:</td><td style="padding:5px 0;color:#1c1917;">${new Date().toLocaleString('en-IN')}</td></tr>
       </table>
     </div>
 
-    <!-- Message -->
-    <div style="margin-bottom:28px;">
-      <h2 style="color:#10b981;font-size:16px;margin:0 0 12px;border-bottom:2px solid #10b981;padding-bottom:8px;text-transform:uppercase;letter-spacing:1px;">💬 Message</h2>
-      <div style="background-color:#f8fafc;padding:18px;border-radius:10px;border-left:4px solid #10b981;">
-        <p style="margin:0;color:#334155;white-space:pre-wrap;font-style:italic;line-height:1.7;">"${escapeHtml(d.message)}"</p>
+    <div style="margin-bottom:22px;">
+      <h2 style="color:#115e59;font-size:14px;margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid #e7e5e4;font-weight:600;">Message</h2>
+      <div style="background-color:#fafaf9;padding:14px;border-radius:8px;border-left:3px solid #115e59;">
+        <p style="margin:0;color:#44403c;white-space:pre-wrap;font-style:italic;line-height:1.6;">"${escapeHtml(d.message)}"</p>
       </div>
     </div>
 
-    <!-- Quick Actions -->
-    <div style="text-align:center;padding-top:10px;border-top:1px solid #e2e8f0;">
-      <a href="mailto:${d.email}" style="background-color:#10b981;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:13px;display:inline-block;margin:4px;">✉️ Reply to Client</a>
-      <a href="tel:${fullPhone.replace(/\s/g, '')}" style="background-color:#064e3b;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:13px;display:inline-block;margin:4px;">📞 Call Client</a>
+    <div style="text-align:center;padding-top:10px;border-top:1px solid #e7e5e4;">
+      <a href="mailto:${d.email}" style="background-color:#115e59;color:#fff;padding:9px 20px;border-radius:7px;text-decoration:none;font-weight:500;font-size:13px;display:inline-block;margin:3px;">Reply to client</a>
+      <a href="tel:${fullPhone.replace(/\s/g, '')}" style="background-color:#1c1917;color:#fff;padding:9px 20px;border-radius:7px;text-decoration:none;font-weight:500;font-size:13px;display:inline-block;margin:3px;">Call client</a>
     </div>
   </div>
 
-  <!-- Footer -->
-  <div style="text-align:center;margin-top:25px;color:#94a3b8;font-size:11px;letter-spacing:0.5px;">
-    <p>© ${new Date().getFullYear()} MyEnum Agency — Lead Management System</p>
+  <div style="text-align:center;margin-top:18px;color:#a8a29e;font-size:11px;">
+    <p>&copy; ${new Date().getFullYear()} MyEnum &mdash; Lead notification</p>
     <p>Auto-generated from contact form at myenum.in</p>
   </div>
 </body></html>`;

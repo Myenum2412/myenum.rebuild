@@ -40,7 +40,7 @@ export default function ContactPage() {
           { name: "Email", text: "developer@myenum.in", end: <a className="bn-link" href="mailto:developer@myenum.in">Write</a> },
           { name: "Phone and WhatsApp", text: "+91 90423 76479", end: <a className="bn-link" href="tel:+919042376479">Call</a> },
           { name: "Office hours", text: "Monday to Friday, 9:00 to 18:00 IST" },
-          { name: "Meetings", text: "Video consultations for India, the UK and Germany; in person across Tamil Nadu and Kerala" },
+          { name: "Meetings", text: "Video consultations worldwide; in person across Tamil Nadu and Kerala" },
         ]} /></div>}
       />
 

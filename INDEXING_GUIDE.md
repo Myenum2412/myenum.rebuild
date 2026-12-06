@@ -9,7 +9,7 @@ If only 1 page is indexed out of 10+ pages, this is common for new sites. Here's
 ## Step 1: Verify Sitemap is Accessible
 
 1. Visit `https://myenum.in/sitemap.xml` in your browser
-2. Confirm you see all 16 pages listed:
+2. Confirm you see all pages listed:
    - `/` (Homepage)
    - `/about`
    - `/services`
@@ -19,11 +19,6 @@ If only 1 page is indexed out of 10+ pages, this is common for new sites. Here's
    - `/features`
    - `/privacy`
    - `/terms`
-   - `/undermaintenance`
-   - `/tamil-nadu`
-   - `/kerala`
-   - `/karnataka`
-   - `/uk`
    - `/germany`
 
 ---
@@ -50,10 +45,6 @@ If only 1 page is indexed out of 10+ pages, this is common for new sites. Here's
    - `/contact`
    - `/product`
    - `/features`
-   - `/tamil-nadu`
-   - `/kerala`
-   - `/karnataka`
-   - `/uk`
    - `/germany`
 
 **Note:** You can request indexing for ~5-10 URLs per day. Don't spam this feature.
@@ -75,9 +66,9 @@ If only 1 page is indexed out of 10+ pages, this is common for new sites. Here's
 
 Google discovers pages through links. Ensure all pages are linked from:
 
-- **Homepage**: Link to `/services`, `/about`, `/product`, location pages
+- **Homepage**: Link to `/services`, `/about`, `/product`, `/germany`
 - **Footer**: Already has location links (check `/components/footer.tsx`)
-- **Navigation**: Header now includes Locations dropdown
+- **Navigation**: Header now includes Germany link
 - **Content**: Link between related pages within content
 
 ---
@@ -86,7 +77,7 @@ Google discovers pages through links. Ensure all pages are linked from:
 
 External links help Google discover and trust your site:
 
-1. Submit to local business directories (India & UK)
+1. Submit to business directories
 2. Create profiles on LinkedIn, Twitter, Facebook with website link
 3. Guest post on relevant blogs
 4. Share content on social media
@@ -106,8 +97,7 @@ External links help Google discover and trust your site:
 
 ## What We Fixed
 
-1. **Updated sitemap.ts** - Added `/undermaintenance` page and improved priority settings
-2. **Enhanced location pages** - Added unique, valuable content to `/tamil-nadu`, `/kerala`, `/karnataka`, `/uk`, `/germany`
+1. **Updated sitemap.ts** - Removed India state and UK location pages; Germany remains
 3. **Improved navigation** - Added Locations dropdown menu in header
 4. **Verified robots.txt** - Already correctly configured at `/app/robots.ts`
 

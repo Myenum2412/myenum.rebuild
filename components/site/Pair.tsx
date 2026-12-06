@@ -27,29 +27,28 @@ export function Visual({ slug, alt, children, live, flow }: {
     return <div className="bn-visual bn-visual--photo"><img src={src} alt={alt} loading="lazy" /></div>;
   }
   const cls = flow ? "bn-visual bn-visual--flow" : "bn-visual";
-  // live: the visual holds real links or a form, so it is not one picture to a screen reader
   if (live) return <div className={cls}>{children}</div>;
-  // a labelled group, not role="img": animated visuals hold a pause button keyboard users must reach
   return <div className={cls} data-visual role="group" aria-label={alt}>{children}</div>;
 }
 
-export function Pair({ n, id, title, lead, slug, alt, media, children, link, live, flow, label }: {
-  n: number;               // 1-based position below the hero: odd = cream, even = charcoal
+export function Pair({ n, id, title, lead, slug, alt, media, children, link, live, flow, label, reveal = true }: {
+  n: number;
   id: string;
   title: ReactNode;
   lead?: ReactNode;
   slug?: string;
   alt: string;
   media?: ReactNode;
-  children?: ReactNode;    // rows, FAQ, logos: the rest of the words
+  children?: ReactNode;
   link?: Btn;
-  live?: boolean;          // the visual holds links or a form (no role="img")
-  flow?: boolean;          // the visual sizes to its content (a list, a form) instead of a fixed stage
-  label?: string;          // the small badge above the heading
+  live?: boolean;
+  flow?: boolean;
+  label?: string;
+  reveal?: boolean;
 }) {
   const dark = n % 2 === 0;
   return (
-    <section className={`bn-card${dark ? " is-dark" : ""}`} id={id} aria-labelledby={`${id}-h`}>
+    <section className={`bn-card${dark ? " is-dark" : ""}`} id={id} aria-labelledby={`${id}-h`} data-reveal={reveal || undefined}>
       <div className={`bn-split${dark ? " bn-split--flip" : ""}`}>
         <div className="bn-split__text">
           {label && <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />{label}</span>}
@@ -65,11 +64,11 @@ export function Pair({ n, id, title, lead, slug, alt, media, children, link, liv
 }
 
 /* a tile with a heading row and free content under it (cards, logos, FAQ) */
-export function Block({ id, title, lead, label, dark, aside, children }: {
-  id: string; title: ReactNode; lead?: ReactNode; label?: string; dark?: boolean; aside?: ReactNode; children: ReactNode;
+export function Block({ id, title, lead, label, dark, aside, children, reveal = true }: {
+  id: string; title: ReactNode; lead?: ReactNode; label?: string; dark?: boolean; aside?: ReactNode; children: ReactNode; reveal?: boolean;
 }) {
   return (
-    <section className={`bn-card${dark ? " is-dark" : ""}`} id={id} aria-labelledby={`${id}-h`}>
+    <section className={`bn-card${dark ? " is-dark" : ""}`} id={id} aria-labelledby={`${id}-h`} data-reveal={reveal || undefined}>
       <div className="bn-head">
         <div className="bn-head__t">
           {label && <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />{label}</span>}
@@ -84,15 +83,15 @@ export function Block({ id, title, lead, label, dark, aside, children }: {
 }
 
 /* the hero: the words on a charcoal tile beside the page's lead visual, three facts under them */
-export function HeroPair({ kicker, h1, lead, primary, secondary, slug, alt, media, live, flow, facts, trust }: {
+export function HeroPair({ kicker, h1, lead, primary, secondary, slug, alt, media, live, flow, facts, trust, reveal = true }: {
   kicker?: string; h1: ReactNode; lead: string; primary: Btn; secondary?: Btn;
   slug?: string; alt: string; media?: ReactNode; live?: boolean; flow?: boolean;
   facts?: [big: string, small: string][];
-  trust?: string[];        // short proof points under the buttons
+  trust?: string[]; reveal?: boolean;
 }) {
   return (
     <>
-      <section className="hero bn-hero" data-enter aria-labelledby="hero-h">
+      <section className={`hero bn-hero${reveal ? " is-hero-reveal" : ""}`} data-enter aria-labelledby="hero-h">
         <div className="bn-hero__copy">
           {kicker && <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />{kicker}</span>}
           <h1 id="hero-h">{h1}</h1>

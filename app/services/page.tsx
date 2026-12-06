@@ -55,7 +55,7 @@ export default function ServicesPage() {
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(480)} data-ui-loop html={terminalRun()} /></div>}
       />
 
-      <Block id="capabilities" label="What we deliver" title="Six capabilities, one standard of engineering">
+      <Block id="capabilities" label="What we deliver" title="Six capabilities, one standard of engineering" reveal={false}>
         <Cards cols={3} items={[
           { icon: "layers", title: "Enterprise software", text: "ERP, CRM, inventory, HR and finance systems built around your processes rather than forcing new ones.", points: ["Workflow automation", "Reporting and dashboards"] },
           { icon: "code", title: "Web platforms", text: "High-performance corporate sites, portals and web applications on Next.js and React, search-ready from day one.", points: ["Content management", "Core Web Vitals"] },
@@ -71,7 +71,7 @@ export default function ServicesPage() {
         alt="Your initiative goes to one MyEnum team, which runs design, engineering and growth in parallel"
         media={<div className="dg" data-diagram={lanes} />} />
 
-      <Block id="engagement" label="Engagement models" title="Flexible models, one commitment to outcomes">
+      <Block id="engagement" label="Engagement models" title="Flexible models, one commitment to outcomes" reveal={false}>
         <Cards cols={3} items={[
           { icon: "target", title: "Fixed scope", text: "A defined deliverable, timeline and price, agreed in writing before work begins. Ideal for well-specified projects." },
           { icon: "clock", title: "Time and materials", text: "Flexible capacity for products that evolve with your market, billed transparently against delivered work." },
@@ -80,7 +80,7 @@ export default function ServicesPage() {
       </Block>
 
       <Block id="process" dark label="Delivery process" title="How every engagement runs"
-        lead="A disciplined process gives you visibility at every step and a production-ready result at the end.">
+        lead="A disciplined process gives you visibility at every step and a production-ready result at the end." reveal={false}>
         <Steps items={[
           { title: "Discovery and architecture", text: "Stakeholder workshops, user research and a technical architecture, closed with a scoped roadmap and estimate." },
           { title: "Iterative delivery", text: "Two-week sprints with code review, automated testing and a working release for you to review." },

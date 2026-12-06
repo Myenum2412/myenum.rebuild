@@ -39,7 +39,7 @@ export function Closing() {
         <div className="bn-foot__cols">
           <div>
             <Logo />
-            <p className="bn-foot__lede">Software engineering, digital products and Freshworks consulting for organisations in India, the United Kingdom and Germany. Since 2020.</p>
+            <p className="bn-foot__lede">Software engineering, digital products and Freshworks consulting for organisations in India and Germany. Since 2020.</p>
           </div>
           <div>
             <h3>Solutions</h3>
@@ -52,7 +52,6 @@ export function Closing() {
           <div>
             <h3>Markets</h3>
             <ul>
-              <li><a href="/uk">United Kingdom</a></li>
               <li><a href="/germany">Germany</a></li>
             </ul>
           </div>

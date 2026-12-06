@@ -8,6 +8,7 @@ const LINKS: [string, string][] = [
   ["MyClinic", "/product"],
   ["Freshworks", "/partnership"],
   ["Company", "/about"],
+  ["Blog", "/blog"],
   ["Careers", "/careers"],
   ["Contact", "/contact"],
 ];

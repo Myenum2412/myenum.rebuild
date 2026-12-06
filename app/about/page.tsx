@@ -10,8 +10,8 @@ import { ROLES } from "@/lib/roles";
 
 export const metadata: Metadata = {
   ...pageMeta("/about", "About MyEnum | Software Engineering Company Since 2020",
-    "MyEnum is a software engineering company founded in 2020 in Tamil Nadu, India, building enterprise software, MyClinic and Freshworks solutions."),
-  keywords: ['about MyEnum Agency', 'software development company India', 'web development company Tamil Nadu', 'digital agency India', 'MyEnum team'],
+    "MyEnum is a software engineering company founded in 2020, building enterprise software, MyClinic and Freshworks solutions."),
+  keywords: ['about MyEnum Agency', 'software development company', 'web development company', 'digital agency', 'MyEnum team'],
 };
 
 /* hero + facts · #mission statement · #figures · #values · #team · #clients */
@@ -24,14 +24,14 @@ export default function AboutPage() {
       <HeroPair
         kicker="About MyEnum"
         h1="Engineering partners to ambitious organisations"
-        lead="Founded in Tamil Nadu in 2020, MyEnum brings engineers, designers and growth specialists together in one team, delivering software for clients in India, the United Kingdom and Germany."
+        lead="MyEnum brings engineers, designers and growth specialists together in one team, delivering software for clients globally."
         primary={{ label: MAIN_ACTION, href: MAIN_HREF }}
         secondary={{ label: "Join our team", href: "/careers" }}
         slug="about-hero" alt="A twelve-week engagement plan from discovery through design, engineering, testing, launch and support"
         media={<div className="stage stage--fade-b"><Raw className="at-rise fit" style={fit(560)} html={engagementTimeline()} /></div>}
         facts={[
-          ["Founded 2020", "Headquartered in Tamil Nadu, India"],
-          ["Three markets", "India, the United Kingdom and Germany"],
+          ["Founded 2020", "Headquartered in India"],
+          ["Global reach", "Clients across multiple markets"],
           ["Multilingual", "Consulting in English, Tamil and Hindi"],
         ]}
       />
@@ -58,14 +58,14 @@ export default function AboutPage() {
       <section className="bn-card" id="figures" aria-label="MyEnum in figures">
         <Stats items={[
           [<>2020</>, "The year MyEnum was founded"],
-          [<>3</>, "Markets served across two continents"],
+          [<>3</>, "Markets served across continents"],
           [<>3</>, "Working languages: English, Tamil and Hindi"],
           [<>{ROLES.length}</>, "Open roles across engineering, design and marketing"],
         ]} />
       </section>
 
       <Block id="clients" dark label="Clients" title="The organisations we work with"
-        lead="Healthcare providers, manufacturers, retailers, schools and service firms across India and beyond.">
+        lead="Healthcare providers, manufacturers, retailers, schools and service firms across multiple markets.">
         <ClientTiles />
       </Block>
     </main>

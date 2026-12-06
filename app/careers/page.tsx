@@ -7,8 +7,8 @@ import { ROLES } from "@/lib/roles";
 
 export const metadata: Metadata = {
   ...pageMeta("/careers", "Careers at MyEnum | Engineering, Design & Marketing Roles",
-    "Open roles at MyEnum in engineering, design and marketing, based in Chennai, Bangalore or remote. Build enterprise software and digital products."),
-  keywords: ["careers at MyEnum", "MyEnum jobs", "software engineer jobs India", "React developer jobs", "Node.js developer jobs", "Flutter developer jobs", "UI UX designer jobs", "digital marketing jobs", "IT jobs Chennai", "remote developer jobs"],
+    "Open roles at MyEnum in engineering, design and marketing. Build enterprise software and digital products."),
+  keywords: ["careers at MyEnum", "MyEnum jobs", "software engineer jobs", "React developer jobs", "Node.js developer jobs", "Flutter developer jobs", "UI UX designer jobs", "digital marketing jobs", "remote developer jobs"],
 };
 
 const fit = (w: number) => v({ "--fit-max": `${w}px`, "--ax": `max(28px, 50% - ${w / 2}px)`, "--ay": "40px" });
@@ -29,7 +29,7 @@ export default function CareersPage() {
       <HeroPair
         kicker={`${ROLES.length} open positions`}
         h1="Build the systems organisations run on"
-        lead="Join engineers, designers and growth specialists delivering enterprise software and digital products for clients in India, the UK and Germany. Office, hybrid and remote roles."
+        lead="Join engineers, designers and growth specialists delivering enterprise software and digital products for clients globally. Office, hybrid and remote roles."
         primary={{ label: "View open positions", href: "#roles" }}
         secondary={{ label: "Send your CV", href: "mailto:hr@myenum.in?subject=Career%20enquiry" }}
         slug="careers-hero" alt="MyEnum's open positions grouped by team: engineering, design, marketing and delivery"
