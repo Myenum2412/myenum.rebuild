@@ -9,7 +9,6 @@ import "../public/assets/icons/icon.css";
 import "../public/assets/ui/base.css";
 import "../public/assets/diagrams/diagram.css";
 import "./site.css";
-import { Analytics } from "@vercel/analytics/next";
 import { SiteNav } from "@/components/site/SiteNav";
 import { Closing } from "@/components/site/Closing";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
@@ -131,7 +130,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollReveal />
         <KitScripts />
         <GsapReveal />
-        <Analytics mode="production" />
       </body>
     </html>
   );
