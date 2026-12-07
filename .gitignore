@@ -50,3 +50,7 @@ coverage/
 # Misc
 *.pem
 *.key
+
+# cloudflare
+.open-next
+.wrangler

@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "myenum-web",
+  "account_id": "c77119278e2de58a84edd0202af456e2",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // myenum.in and www are proxied records in the Cloudflare zone; these routes
+  // serve them from this worker (the middleware redirects www to the apex).
+  "routes": [
+    { "pattern": "myenum.in/*", "zone_name": "myenum.in" },
+    { "pattern": "www.myenum.in/*", "zone_name": "myenum.in" }
+  ],
+  // RESEND_API_KEY and FROM_EMAIL are secrets: `npx wrangler secret put RESEND_API_KEY`
+  "vars": { "NODE_ENV": "production" }
+}
