@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { BLOG_POSTS } from "@/lib/blogs";
+import { Arrow } from "@/components/site/Arrow";
 
 export const metadata: Metadata = {
   ...pageMeta("/blog", "Blog | MyEnum Software Insights and Technology Guides",
@@ -8,46 +10,76 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
-  const featured = BLOG_POSTS.slice(0, 3);
-  const rest = BLOG_POSTS.slice(3);
+  const [featured, ...rest] = BLOG_POSTS;
 
   return (
     <main id="top" className="bn-main">
-      <section className="hero bn-hero" aria-labelledby="blog-hero-h">
-        <div className="bn-hero__copy">
-          <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />Blog</span>
-          <h1 id="blog-hero-h">Insights on software, products and digital growth</h1>
-          <p className="bn-hero__lead">Guides, buying advice and engineering notes for business leaders evaluating software, clinic owners modernising their practice, and teams building digital products.</p>
+      <section className="bn-card is-dark bn-blog-hero" aria-labelledby="blog-h">
+        <div className="bn-blog-hero__copy">
+          <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />MyEnum blog</span>
+          <h1 id="blog-h">Insights on software, products and digital growth</h1>
+          <p className="bn-muted bn-blog-hero__lead">
+            Guides, buying advice and engineering notes for business leaders, clinic owners and
+            teams building digital products.
+          </p>
           <div className="bn-btns">
-            <a className="bn-btn bn-btn--acc bn-btn--lg" href="/services">Explore our services</a>
+            <a className="bn-btn bn-btn--acc bn-btn--lg" href="/services">Explore our services <Arrow /></a>
             <a className="bn-btn bn-btn--line bn-btn--lg" href="/contact">Talk to our team</a>
           </div>
         </div>
-        <div className="bn-visual" role="group" aria-label="Blog articles">
-          <div className="bn-grid">
-            {featured.map((post) => (
-              <a key={post.slug} className="bn-cardx bn-cardx--blog" href={`/blog/${post.slug}`}>
-                <span className="bn-cardx__chip">{post.category}</span>
-                <h3>{post.title}</h3>
-                <p>{post.description}</p>
-                <span className="bn-cardx__go">{post.readingTime} &rarr;</span>
-              </a>
-            ))}
+        <div className="bn-blog-hero__aside">
+          <div className="bn-blog-stat">
+            <b>{BLOG_POSTS.length}</b>
+            <span>articles</span>
           </div>
+          <p className="bn-muted">Practical guides on software, clinics and growth.</p>
         </div>
       </section>
 
-      <section className="bn-card" id="all-posts" aria-label="All blog posts">
+      {featured && (
+        <section className="bn-card is-acc bn-blog-feature" aria-labelledby="feat-h">
+          <div className="bn-blog-feature__copy">
+            <div className="bn-blog-meta">
+              <span className="bn-blog-pill bn-blog-pill--ink">{featured.category}</span>
+              <span className="bn-blog-meta__txt">{featured.readingTime}</span>
+            </div>
+            <p className="bn-blog-kicker">Featured guide</p>
+            <h2 id="feat-h" className="bn-blog-feature__title">{featured.title}</h2>
+            <p className="bn-blog-feature__lead">{featured.description}</p>
+            <Link className="bn-btn bn-btn--ink" href={`/blog/${featured.slug}`}>
+              Read the guide <Arrow />
+            </Link>
+          </div>
+          <div className="bn-blog-feature__art" aria-hidden="true">
+            <span className="bn-blog-feature__num">01</span>
+          </div>
+        </section>
+      )}
+
+      <section className="bn-card" aria-labelledby="all-guides-h">
         <div className="bn-head">
-          <h2>All articles</h2>
+          <div className="bn-head__t">
+            <span className="bn-badge"><span className="bn-dot" aria-hidden="true" />All articles</span>
+            <h2 id="all-guides-h">Everything we&apos;ve written</h2>
+            <p className="bn-muted">Clear, practical guides for business and clinic software decisions.</p>
+          </div>
         </div>
-        <ul className="bn-list bn-list--blog">
-          {rest.map((post) => (
+
+        <ul className="bn-blog-grid">
+          {BLOG_POSTS.map((post, i) => (
             <li key={post.slug}>
-              <a href={`/blog/${post.slug}`}>
-                <span className="bn-list__name">{post.title}<small>{post.category} · {post.readingTime}</small></span>
-                <span className="bn-list__end">{post.intent === "commercial" || post.intent === "transactional" ? "Commercial" : "Guide"} &rarr;</span>
-              </a>
+              <Link className="bn-blog-card" href={`/blog/${post.slug}`}>
+                <div className="bn-blog-card__top">
+                  <span className="bn-blog-card__num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="bn-blog-pill">{post.category}</span>
+                </div>
+                <h3 className="bn-blog-card__title">{post.title}</h3>
+                <p className="bn-blog-card__desc">{post.description}</p>
+                <div className="bn-blog-card__foot">
+                  <span className="bn-blog-meta__txt">{post.readingTime}</span>
+                  <span className="bn-blog-card__go">Read the guide</span>
+                </div>
+              </Link>
             </li>
           ))}
         </ul>

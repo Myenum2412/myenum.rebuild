@@ -107,14 +107,14 @@ export default function Page() {
         lead="Dental practices get a tooth chart for adult and primary teeth, X-ray records in the patient file, per-dentist schedules and WhatsApp reminders the evening before and an hour before each visit. Patients given portal access can sign in to see their appointments, prescriptions and bills, and each dentist gets a separate login."
         aside={<a className="bn-btn bn-btn--line" href={`${SITE}/specialties/dental-clinic-software`}>MyClinic for dentists</a>}>
         <Cards cols={4} items={[
-          { icon: "book", title: "What dental software does", text: "What dental clinic management software covers, and whether it is worth paying for.", href: `${SITE}/blog/what-is-dental-clinic-management-software`, go: "Read the guide" },
-          { icon: "clock", title: "Fewer missed appointments", text: "How reminders, confirmations and recall messages reduce no-shows in a dental clinic.", href: `${SITE}/blog/reduce-missed-dental-appointments`, go: "Read the guide" },
-          { icon: "users", title: "Several dentists, one clinic", text: "Separate schedules and logins for each dentist without double bookings.", href: `${SITE}/blog/manage-multiple-dentists-in-one-clinic`, go: "Read the guide" },
-          { icon: "check", title: "Choosing dental software", text: "What to check before you buy, and what dental software costs in India.", href: `${SITE}/blog/how-to-choose-dental-clinic-software`, go: "Read the checklist" },
-          { icon: "spark", title: "Dental clinic automation", text: "Which reminders, recalls and messages to automate first, and what to keep personal.", href: `${SITE}/blog/dental-clinic-automation`, go: "Read the guide" },
-          { icon: "headset", title: "Front desk software", text: "A timed demo test for your receptionist before you buy dental software.", href: `${SITE}/blog/dental-front-desk-software`, go: "Read the guide" },
-          { icon: "shield", title: "Dental patient portal", text: "What patients use a portal for, privacy rules in India and how to set it up.", href: `${SITE}/blog/dental-patient-portal`, go: "Read the guide" },
-          { icon: "cart", title: "Dental software prices", text: "What dental clinic software costs in India, and how pricing models compare.", href: `${SITE}/blog/dental-software-price-india`, go: "Compare prices" },
+          { icon: "book", title: "What dental software does", text: "What dental clinic management software covers, and whether it is worth paying for.", href: `/blog/what-is-dental-clinic-management-software`, go: "Read the guide" },
+          { icon: "clock", title: "Fewer missed appointments", text: "How reminders, confirmations and recall messages reduce no-shows in a dental clinic.", href: `/blog/reduce-missed-dental-appointments`, go: "Read the guide" },
+          { icon: "users", title: "Several dentists, one clinic", text: "Separate schedules and logins for each dentist without double bookings.", href: `/blog/manage-multiple-dentists-in-one-clinic`, go: "Read the guide" },
+          { icon: "check", title: "Choosing dental software", text: "What to check before you buy, and what dental software costs in India.", href: `/blog/how-to-choose-dental-clinic-software`, go: "Read the checklist" },
+          { icon: "spark", title: "Dental clinic automation", text: "Which reminders, recalls and messages to automate first, and what to keep personal.", href: `/blog/dental-clinic-automation`, go: "Read the guide" },
+          { icon: "headset", title: "Front desk software", text: "A timed demo test for your receptionist before you buy dental software.", href: `/blog/dental-front-desk-software`, go: "Read the guide" },
+          { icon: "shield", title: "Dental patient portal", text: "What patients use a portal for, privacy rules in India and how to set it up.", href: `/blog/dental-patient-portal`, go: "Read the guide" },
+          { icon: "cart", title: "Dental software prices", text: "What dental clinic software costs in India, and how pricing models compare.", href: `/blog/dental-software-price-india`, go: "Compare prices" },
         ]} />
       </Block>
 
