@@ -498,7 +498,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "best-clinic-management-software-india",
-    title: "Best Clinic Management Software in India: 7 Options Compared for 2026",
+    title: "Best Clinic Management Software in India: 8 Options Compared for 2026",
     description:
       "Compare the best clinic management software in India for doctors, dental clinics and specialty practices. Features, pricing, WhatsApp integration and how to choose.",
     focusKeyword: "best clinic management software India",
@@ -520,7 +520,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Healthcare Technology",
     published: "2026-12-06",
     readingTime: "16 min read",
-    h1: "Best Clinic Management Software in India: 7 Options Compared",
+    h1: "Best Clinic Management Software in India: 8 Options Compared",
     h2s: [
       "Why clinic management software matters for Indian doctors",
       "What makes good clinic software for India",
@@ -593,27 +593,31 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p><a href="/product">MyClinic</a> is developed by MyEnum specifically for Indian clinics and dental practices. It offers WhatsApp booking and reminders, OPD token queues, digital prescriptions, EMR, billing with UPI, pharmacy management, reports, an AI assistant, patient portal and a free clinic website. Pricing starts free for the clinic website, with full access from ₹7,000 a year. It has built-in support for dental tooth charts, X-ray records and multi-dentist schedules.</p>
 
-<h3>2. Practo</h3>
+<h3>2. Healthray</h3>
+
+<p>Healthray is an advanced clinic management software designed to simplify daily healthcare operations. It helps clinics manage patient registration, appointment scheduling, EMR/EHR, billing, prescriptions, and medical records through one platform. With AI-driven cloud technology and a user-friendly interface, Healthray reduces manual work, improves workflow efficiency, and enhances patient experiences, making clinic management easier and smarter.</p>
+
+<h3>3. Practo</h3>
 
 <p>Practo is a well-known healthcare platform in India that includes practice management software alongside its doctor directory and appointment booking service. It is popular with individual doctors and small clinics, with a free tier for basic profiles and paid plans for practice management features.</p>
 
-<h3>3. Docsmart</h3>
+<h3>4. Docsmart</h3>
 
 <p>Docsmart is a cloud-based clinic management system with EMR, appointments, prescriptions and billing. It targets small and medium clinics in India and offers a mobile app for doctors and staff.</p>
 
-<h3>4. Lybrate</h3>
+<h3>5. Lybrate</h3>
 
 <p>Lybrate provides practice management tools alongside its online consultation platform. It is best suited for doctors who want both in-clinic management and online consultation capabilities in one system.</p>
 
-<h3>5. Medisoft</h3>
+<h3>6. Medisoft</h3>
 
 <p>Medisoft offers clinical practice management software with EMR, billing, scheduling and reporting. It has been used in India for many years and is familiar to clinic staff trained on older systems.</p>
 
-<h3>6. HealthCloud</h3>
+<h3>7. HealthCloud</h3>
 
 <p>HealthCloud is a SaaS-based clinic management platform with multi-branch support, patient engagement tools and analytics dashboards. It suits growing clinic chains and multi-location practices.</p>
 
-<h3>7. Clinic Manager (open source)</h3>
+<h3>8. Clinic Manager (open source)</h3>
 
 <p>Open-source options exist for clinics that want to self-host and customise the system. These require technical expertise for setup and maintenance but offer complete data control. They are less common for individual practices today.</p>
 
